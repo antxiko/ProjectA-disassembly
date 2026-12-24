@@ -1,0 +1,2145 @@
+# Project A (Pony Inc., 1984). Generado por work/notas.py a partir de work/notas/*.txt
+
+B 0x8400 ===== PREGUNTA CON QUE SE JUEGA =====
+B 0x9000 ===== PROJECT A =====
+B 0x9000 
+B 0x9000 La memoria: esta pregunta y el dibujo de la portada, de 0x8400 a 0x8FFF; las variables, de 0x9011 a 0x908B; el codigo,
+B 0x9000 hasta 0xB4D9 con textos y letras por medio; el plano de la cueva, desde 0xB4DE; las figuras, de 0xBD00 a 0xF2E7.
+B 0x9000 Se arranca en 0x9000 y no se usa ninguna interrupcion propia: todo el ritmo sale de bucles que no hacen nada.
+B 0x9000 En los comentarios, un turno es una vuelta del bucle de 0x9B40. Las posiciones van en medias casillas (4 pixeles) para la
+B 0x9000 columna y en casillas (8) para la fila. Jackie esta siempre en la columna 0x12: lo que se mueve es la cueva.
+B 0x913d ===== DE LA PORTADA A LA FASE =====
+B 0x9205 ===== UNA VIDA NUEVA =====
+B 0x926a ===== LA PANTALLA DE LA PARTIDA Y EL MARCADOR =====
+B 0x9302 ===== LA ENERGIA DE JACKIE =====
+B 0x9383 ===== ESPERAS =====
+B 0x939b ===== LOS PUNTOS Y LAS CIFRAS =====
+B 0x9415 ===== MOVER LA CUEVA =====
+B 0x94ce ===== LAS TRES MELODIAS =====
+B 0x9535 ===== LOS EFECTOS DE SONIDO =====
+B 0x974b ===== LA PORTADA, LAS INSTRUCCIONES Y LOS CONTROLES =====
+B 0x9b40 ===== EL TURNO: JACKIE =====
+B 0xa0fe ===== LOS MURCIELAGOS =====
+B 0xa36f ===== PERDER UNA VIDA Y EL GAME OVER =====
+B 0xa470 ===== LOS PIRATAS =====
+B 0xac23 ===== LA FASE ACABADA =====
+B 0xace0 ===== PINTAR A JACKIE: NUEVE SPRITES =====
+B 0xae00 ===== PINTAR MURCIELAGOS Y RESTOS: 5 X 3 CASILLAS =====
+B 0xaf00 ===== LA MUSICA =====
+B 0xafc0 ===== DIVIDIR Y MULTIPLICAR =====
+B 0xb000 ===== LAS LETRAS =====
+B 0xb300 ===== PINTAR FIGURAS: 5 X 5 CASILLAS =====
+B 0xb3e0 ===== LAS RAYAS DE LA CUEVA =====
+B 0xb480 ===== EL AZAR =====
+B 0xb4de ===== EL PLANO DE LA CUEVA =====
+B 0xbd00 ===== LAS FIGURAS =====
+D 0x8424 0x8440 letrero_mando "JOYSTICK OR CURSOR (J/C)?" en la columna 7 (medias casillas), fila 11
+F 0x8424 2,16
+D 0x844e 0x8500 hueco Ceros
+D 0x8500 0x8b00 retrato El dibujo de la portada: 12 filas de 16 casillas (128 x 96), 8 bytes por casilla. 0x997F lo sube
+F 0x8500 8
+D 0x8b00 0x8b80 hueco Un 0xFF que sobra del retrato y ceros. No se sube
+D 0x8b80 0x8fd0 rotulo PROJECT A en letras grandes: 6 filas de 23 casillas (184 x 48). 0x9951 lo sube
+F 0x8b80 8
+D 0x8fd0 0x9000 hueco Ceros
+D 0x9011 0x9012 mando 0 los cursores y el espacio, 1 la palanca
+D 0x9012 0x9014 destreza El nivel entre 3 (y 2 mas si es el jefe): cuanto mas alta, mas paran y mas pegan
+D 0x9014 0x901a enemigo_columna Tres enemigos, una palabra cada uno: la media casilla de su borde izquierdo
+F 0x9014 w3
+D 0x901a 0x9020 enemigo_rumbo 1 va a la derecha, 0xFF a la izquierda, 0 no hay nadie
+F 0x901a w3
+D 0x9020 0x9026 enemigo_paso De 0 a 3
+F 0x9020 w3
+D 0x9026 0x902c enemigo_altura Solo los murcielagos: 0, 0xF8, 0xF0... hacia arriba
+F 0x9026 w3
+D 0x902c 0x9032 enemigo_figura El numero de su figura en 0xBD00
+F 0x902c w3
+D 0x9032 0x9038 enemigo_energia De 0xE6 para arriba cuenta como negativa: cae
+F 0x9032 w3
+D 0x9038 0x903e enemigo_energia_maxima
+F 0x9038 w3
+D 0x903e 0x9044 enemigo_accion 0 anda o se levanta; 1 y 2, prepara un golpe alto o bajo; 0x0A y 0x0B, prepara una patada alta o baja
+F 0x903e w3
+D 0x9044 0x9046 record 1000, que en pantalla son 10000 puntos
+F 0x9044 w1
+D 0x9046 0x9058 cuentas 0x9046 y 0x9048, que enemigo toca y su doble; 0x904A su columna; 0x9050 y 0x9052, varios. 0x904C, 0x904E, 0x9054 y 0x9056 no se usan
+F 0x9046 w9
+D 0x9058 0x906a partida Puntos, vidas, fase, nivel, vida extra, umbral de 80, murcielagos, por donde va y piratas que quedan
+F 0x9058 w9
+D 0x906a 0x908c jackie Energia, paso, salto, figura, golpes, si esta en el suelo, y lo que comparten Jackie y los enemigos
+F 0x906a w17
+D 0x908c 0x90af raya_de_arriba Fila 1: 32 rayas (el caracter 0x5E)
+F 0x908c 2,32,1
+D 0x90af 0x90d2 raya_de_abajo Fila 19: 32 rayas (el caracter 0x5D)
+F 0x90af 2,32,1
+D 0x90d2 0x9117 letreros_del_marcador ENERGY, SCORE, HI-SCORE, KAIZOKU (piratas), STAGE, JACKIE CHAN y PONYCA. Columna, fila, texto y 0xFD
+F 0x90d2 9,8,11,10,8,14,9
+D 0x9117 0x913d letreros_de_fin GAME OVER, CONGRATULATION! y BONUS
+F 0x9117 12,18,8
+D 0x94ce 0x94e9 melodia_empezar Parejas de nota y duracion, en letras; 0xFD acaba
+F 0x94ce 26,1
+D 0x94e9 0x9522 melodia_fase_acabada
+F 0x94e9 24,24,8,1
+D 0x9522 0x9535 melodia_vida_perdida
+F 0x9522 18,1
+D 0x974b 0x978b textos_portada COPYRIGHT (C)1984 BY PONY INC. / JACKIE CHAN / IN / PROJECT A. Columna, fila, texto y 0xFD
+F 0x974b 33,14,5,12
+D 0x978b 0x9892 textos_instrucciones En japones con letras latinas: quien eres, los piratas, los murcielagos, el jefe ROO; y PRESS SPACE KEY
+F 0x978b 30,34,32,18,34,31,34,32,18
+D 0x9892 0x9918 textos_controles KEY FUNCTION: los golpes alrededor de su tecla y lo que valen
+F 0x9892 19,20,22,30,12,10,11,10
+D 0x9918 0x9941 textos_firma ARRANGED BY / T.OTSUKA / y キカク TOHO-TOWA; キカク son los caracteres 0x23 a 0x25, redibujados
+F 0x9918 14,11,16
+D 0x9941 0x9943 hueco Dos ceros
+D 0x9b14 0x9b18 hueco Ceros
+D 0x9b21 0x9b40 hueco Ceros
+D 0x9fd7 0x9fd9 salto_de_mas Un ld a,0 al que no se llega: 0x9F99 salta detras de el, ya con un 0 en A
+F 0x9fd7 2
+D 0xa0f7 0xa0fe hueco Ceros
+D 0xa443 0xa470 hueco Ceros
+D 0xa47a 0xa480 hueco Ceros
+D 0xa483 0xa489 codigo_suelto call 0xA489 y jp 0xA4DB: pintar a Jackie antes de mover a los piratas. Nadie salta aqui: 0xA480 se lo salta
+F 0xa483 6
+D 0xa499 0xa4a1 hueco Ceros
+D 0xa723 0xa727 codigo_suelto Un nop y un jp 0xAC14 a los que no se llega
+F 0xa723 1,3
+D 0xac84 0xace0 hueco Ceros
+D 0xadef 0xae00 hueco Todo 0xFF
+D 0xaed5 0xaf00 hueco Ceros
+D 0xaf03 0xaf2f tonos El periodo de cada nota: la @ es silencio y de la A a la U, tres octavas sin sostenidos, de do a si
+F 0xaf03 w1,w7
+D 0xaf2f 0xaf3d duraciones Vueltas de espera, de la cifra 0 a la 6: 5000, 10000, 15000, 20000, 30000, 40000 y 60000
+F 0xaf2f w7
+D 0xaf8e 0xafc0 hueco Todo 0xFF
+D 0xafe6 0xaff0 hueco Todo 0xFF
+D 0xaffb 0xb000 hueco Todo 0xFF
+D 0xb01c 0xb020 hueco Ceros
+D 0xb0b8 0xb0c0 resto Una copia de la letra 0x23 que quedo delante. Nadie la lee
+F 0xb0b8 8
+D 0xb0c0 0xb300 letras 72 de 8 x 8, del espacio al 0x67. La 0x23, 0x24 y 0x25 son キ, カ y ク; la 0x5C, un hombrecito que ningun texto usa; de la 0x60 a la 0x67, los trozos de la barra
+F 0xb0c0 8
+D 0xb3d3 0xb3e0 hueco Todo 0xFF
+D 0xb3e2 0xb402 rayas Media casilla cada una: bajando por la izquierda, por la derecha, y subiendo por la izquierda y por la derecha
+F 0xb3e2 8
+D 0xb402 0xb40a hueco Ceros
+D 0xb475 0xb480 hueco Ceros
+D 0xb483 0xb485 semilla La cinta trae 0x6431 y nada la cambia al empezar
+F 0xb483 w1
+D 0xb4da 0xb4de hueco Ceros
+D 0xb4de 0xbce5 plano_de_la_cueva Siete filas de 290 medias casillas, desde 42 pasos antes de la orilla: 0 nada, 1 una raya que sube, 2 una que baja. En 0x94A7 se deja de pintar antes de que se acabe
+D 0xbce5 0xbd00 hueco Ceros
+D 0xbd00 0xf2e8 figuras 69 de 40 x 40: 5 filas de 5 casillas. 0 vacia; 0x01 a 0x15 Jackie; 0x16 a 0x23 piratas mirando a la izquierda; 0x24 a 0x31 a la derecha; 0x32 a 0x3F el jefe; 0x40 y 0x41 el murcielago; 0x42 a 0x44 la barca
+F 0xbd00 8
+D 0xf2e8 0xf300 hueco Todo 0xFF
+L 0x8400 pregunta_mando Se llega al pulsar ESPACIO en la portada; la pantalla se limpia
+L 0x840b lee_j_o_c Espera una J o una C, en mayuscula o en minuscula
+L 0x8440 elige_cursores
+L 0x8447 elige_palanca
+L 0x9000 arranque
+L 0x913d empieza Desde el arranque, y cuando nadie contesta al GAME OVER
+L 0x9140 partida_nueva Tambien desde el GAME OVER, si se pulsa el disparo
+L 0x915d fase_nueva Tambien al acabar cada fase
+L 0x919e rema La entrada en barca, un paso por vuelta
+L 0x9205 vida_nueva
+L 0x925e color_del_suelo
+L 0x926a pantalla_de_partida
+L 0x92a8 pinta_letreros
+L 0x92e0 pinta_piratas_fase_vidas Las tres cifras de abajo
+L 0x9302 cambia_energia Suma HL (con signo) a la energia, la deja entre 0 y 400 y pinta la barra
+L 0x9383 espera_larga 30000 vueltas
+L 0x9388 espera_media 10000 vueltas
+L 0x938d espera_corta 1000 vueltas
+L 0x9392 espera_minima 100 vueltas
+L 0x9395 espera_hl Da HL vueltas sin hacer nada: unos 26 ciclos cada una
+L 0x939b pinta_puntos Y da la vida extra la primera vez que se llega a 10000
+L 0x93cf pinta_cinco_cifras HL en decimal en B, C con el color A, y un 0 fijo detras: lo que se ve son decenas
+L 0x93eb pinta_tres_cifras
+L 0x93f1 pinta_dos_cifras
+L 0x93f7 pinta_una_cifra
+L 0x93fe pinta_cifra La cifra de HL que toca segun DE (1, 10, 100...)
+L 0x9415 cueva_a_la_derecha Jackie anda a la izquierda: todo se corre 4 pixeles a la derecha
+L 0x9446 entra_suelo_izquierda
+L 0x9463 cueva_a_la_izquierda Jackie anda a la derecha: todo se corre 4 pixeles a la izquierda
+L 0x9495 mueve_y_pinta DE: 1 o -1
+L 0x94b5 sin_plano Tarda mas o menos lo mismo sin pintar
+L 0x94cb al_turno
+L 0x9535 suena_murcielago Al pegarle a un murcielago: tres barridos cortos y agudos
+L 0x9569 suena_golpe_al_aire Cada punetazo, patada o salto con patada
+L 0x95b8 suena_golpe_dado Un golpe que llega, dado o recibido
+L 0x960b suena_pirata_vencido
+L 0x9653 suena_vida_perdida
+L 0x96b7 suena_caida Alguien se cae al agua
+L 0x970c suena_remo
+L 0x9943 portada Vuelve cuando se pulsa ESPACIO y se elige mando
+L 0x99cc espera_en_la_portada
+L 0x9a12 espera_en_las_instrucciones
+L 0x9aee espera_en_los_controles
+L 0x9b02 melodia_de_empezar
+L 0x9b18 vida_extra Anadida en un hueco: con el ld solo, la cifra de vidas no cambiaba hasta mas tarde
+L 0x9b40 turno El bucle de la partida: primero Jackie, luego la espera, luego los enemigos
+L 0x9b54 mira_si_esta_tumbado
+L 0x9b9f lee_el_mando
+L 0x9c01 anda
+L 0x9c1a quieto
+L 0x9c23 mira_arriba
+L 0x9c48 en_el_aire
+L 0x9ca8 voladora_contra_pirata
+L 0x9cfe voladora_siguiente
+L 0x9d09 voladora_contra_murcielago
+L 0x9d45 voladora_siguiente_murcielago
+L 0x9d50 mira_izquierda_y_abajo
+L 0x9d66 empieza_patada
+L 0x9d72 mira_derecha_y_abajo
+L 0x9d8b acaba_la_patada
+L 0x9daf patada_atras_contra_pirata
+L 0x9dfb patada_atras_siguiente
+L 0x9e09 patada_derecha
+L 0x9e21 patada_contra_pirata
+L 0x9e6d patada_siguiente
+L 0x9e7b patada_contra_murcielago
+L 0x9e80 patada_mira_murcielago
+L 0x9ea9 patada_siguiente_murcielago
+L 0x9eb7 mira_abajo
+L 0x9ec3 pone_guardia
+L 0x9ecc guardia_alta
+L 0x9ed3 mira_izquierda_y_arriba
+L 0x9efd codazo_contra_pirata
+L 0x9f47 codazo_siguiente
+L 0x9f53 mira_derecha_y_arriba
+L 0x9fa1 punetazo_contra_murcielago
+L 0x9fc9 punetazo_siguiente_murcielago
+L 0x9fd9 punetazo_contra_pirata
+L 0xa027 punetazo_siguiente
+L 0xa032 ninguna_direccion Aqui solo se llegaria con un STICK de mas de 8
+L 0xa03a golpe_al_caido
+L 0xa05c al_caido_contra_pirata
+L 0xa095 al_caido_siguiente
+L 0xa0a0 al_caido_contra_murcielago
+L 0xa0a5 al_caido_mira_murcielago
+L 0xa0cd al_caido_siguiente_murcielago
+L 0xa0db en_guardia
+L 0xa0e0 pinta_y_sigue
+L 0xa0e6 pinta_jackie
+L 0xa0fe mata_murcielago DE: el doble de su numero
+L 0xa169 acaba_jackie Lo que falta del turno: la espera y los enemigos
+L 0xa179 espera_segun_el_nivel
+L 0xa182 espera_del_turno
+L 0xa1b2 turno_de_murcielagos
+L 0xa1b8 un_murcielago
+L 0xa1d9 sale_murcielago
+L 0xa22c vuela
+L 0xa248 murcielago_se_va
+L 0xa257 murcielago_sigue
+L 0xa283 mira_si_muerde
+L 0xa2a6 mira_si_esta_en_el_suelo
+L 0xa2b2 muerde_en_tierra
+L 0xa2cb muerde_en_el_aire
+L 0xa2dd muerde
+L 0xa300 murcielago_siguiente
+L 0xa334 donde_esta_el_murcielago Sale con la columna en B, la fila en C y el color en A
+L 0xa355 borra_murcielago
+L 0xa35e pinta_murcielago
+L 0xa36f toca_piratas
+L 0xa372 sin_energia
+L 0xa386 al_agua
+L 0xa3b7 muere
+L 0xa3c6 quita_una_vida
+L 0xa3fb fin_de_la_partida
+L 0xa40d game_over
+L 0xa41d espera_a_que_siga
+L 0xa43f otra_partida
+L 0xa470 jefe_no_pasa El jefe no puede cruzarse: siempre a la derecha
+L 0xa480 piratas
+L 0xa489 repinta_jackie Lo mismo que 0xA0E6
+L 0xa4a1 donde_esta_el_pirata Sale con la columna en B y la fila en C
+L 0xa4ad borra_pirata
+L 0xa4b8 pinta_pirata
+L 0xa4db turno_de_piratas
+L 0xa4e0 un_pirata
+L 0xa4f2 mira_si_hay_pirata
+L 0xa514 mira_si_sale_el_jefe
+L 0xa52f mira_si_sale_pirata
+L 0xa54a sale_pirata
+L 0xa575 por_la_derecha
+L 0xa57f pone_pirata
+L 0xa5da mira_su_energia
+L 0xa5fd cuenta_lo_que_vale
+L 0xa644 quita_pirata Tambien el que se cae al agua, que no da puntos
+L 0xa669 descuenta_pirata
+L 0xa67b mira_si_esta_aturdido
+L 0xa6af pone_aturdido
+L 0xa727 decide_que_hace
+L 0xa76c rematar_a_jackie
+L 0xa77d remata
+L 0xa77f golpe_de_remate
+L 0xa79b mira_si_para_por_la_izquierda
+L 0xa7b4 para_por_la_izquierda
+L 0xa7db mira_si_para_por_la_derecha
+L 0xa7fb para_por_la_derecha
+L 0xa822 mira_que_hacia
+L 0xa83a mira_si_ataca
+L 0xa860 ataca_por_la_derecha
+L 0xa899 punetazo_por_la_derecha
+L 0xa8a1 mira_por_la_izquierda
+L 0xa8ae ataca_por_la_izquierda
+L 0xa8e7 punetazo_por_la_izquierda
+L 0xa8ef suelta_la_patada
+L 0xa934 patada_mira_altura
+L 0xa940 patada_mira_figura
+L 0xa966 patada_da
+L 0xa98e suelta_un_punetazo
+L 0xa9df punetazo_mira_altura
+L 0xa9ec punetazo_mira_figura
+L 0xaa08 falla
+L 0xaa17 punetazo_da
+L 0xaa46 si_repite
+L 0xaa52 deja_de_atacar
+L 0xaa60 anda_pirata
+L 0xaa86 mira_si_se_cae
+L 0xaa88 mira_debajo
+L 0xaad2 da_un_paso
+L 0xab0f no_pisar_por_la_izquierda
+L 0xab24 mira_si_se_sale
+L 0xab35 se_sale
+L 0xab4a elige_rumbo
+L 0xab8f hacia_jackie
+L 0xabd0 descansa
+L 0xabec da_el_paso
+L 0xabff figura_del_paso
+L 0xac14 pinta_y_siguiente
+L 0xac17 pirata_siguiente
+L 0xac43 fase_acabada
+L 0xace0 pinta_nueve_sprites HL: la figura; B: la columna en medias casillas; C: la fila en pixeles
+L 0xadc3 dibujo_y_color
+L 0xadd3 sube_una_fila Cinco casillas de la figura a los dibujos de sprite, saltando de 16 en 16
+L 0xae00 pinta_figura_baja Como 0xB300 pero sin las dos filas de arriba de la figura: 5 x 3 casillas
+L 0xae24 par_o_impar
+L 0xae30 mitad_por_ocho BC = la columna entre 2, por 8. Lo busca probando desde arriba
+L 0xae3c por_ocho
+L 0xae47 en_casilla_entera
+L 0xae51 sube_filas_bajas
+L 0xae73 colorea_filas_bajas
+L 0xae85 a_media_casilla
+L 0xae8f fila_a_media_casilla
+L 0xae92 byte_a_media_casilla
+L 0xaec3 colorea_media_casilla
+L 0xaed3 fin_figura_baja
+L 0xaf00 toca_melodia DE: parejas de nota y duracion
+L 0xaf3d prepara_melodia
+L 0xaf42 una_nota
+L 0xaf4b pone_nota
+L 0xaf82 espera_la_nota Con la nota sonando
+L 0xaf8b nota_siguiente
+L 0xafc0 divide HL entre DE: el cociente en BC y el resto en HL
+L 0xafda resta_otra_vez
+L 0xafe4 fin_de_dividir
+L 0xaff0 multiplica HL por BC, a base de sumas
+L 0xaff2 suma_otra_vez
+L 0xb000 escribe_letrero DE: columna, fila, letras y 0xFD; A: el color
+L 0xb008 una_letra
+L 0xb018 fin_del_letrero
+L 0xb020 escribe_letra La letra L en la columna B (medias casillas) y la fila C, del color A. B avanza dos
+L 0xb03d letra_par_o_impar
+L 0xb049 mitad_por_ocho_letra BC = la columna entre 2, por 8
+L 0xb055 por_ocho_letra
+L 0xb060 letra_entera
+L 0xb07c letra_a_media_casilla
+L 0xb086 byte_de_la_letra
+L 0xb0b3 letra_siguiente
+L 0xb300 pinta_figura HL: la figura; B: la columna en medias casillas; C: la fila; A: el color
+L 0xb322 figura_par_o_impar
+L 0xb32e mitad_por_ocho_figura BC = la columna entre 2, por 8
+L 0xb33a por_ocho_figura
+L 0xb345 figura_entera
+L 0xb34f sube_filas
+L 0xb371 colorea_filas
+L 0xb383 figura_a_media_casilla
+L 0xb38d fila_de_la_figura
+L 0xb390 byte_de_la_figura
+L 0xb3c1 colorea_figura_media
+L 0xb3d1 fin_figura
+L 0xb3e0 pinta_cueva DE: por donde va
+L 0xb40a pinta_rayas Las filas 2 a 8 de la pantalla, enteras en cada paso
+L 0xb416 una_casilla
+L 0xb422 raya_izquierda
+L 0xb42e raya_izquierda_sube
+L 0xb431 sube_raya_izquierda
+L 0xb437 mitad_derecha
+L 0xb442 raya_derecha
+L 0xb44e raya_derecha_sube
+L 0xb451 mezcla_raya_derecha
+L 0xb45f casilla_siguiente
+L 0xb471 fin_de_las_rayas
+L 0xb480 azar HL: cuantos. Devuelve en HL uno, de 0 a HL menos 1
+L 0xb485 azar_siguiente
+L 0xb49f azar_escala
+L 0xb4a6 multiplica_rapido HL por DE en HL, bit a bit
+L 0xb4b1 ocho_bits Los ocho bits de A, uno detras de otro
+C 0x8403 La pregunta
+C 0x8406 En blanco
+C 0x840b Se para hasta que haya una tecla
+C 0x840e C
+C 0x8413 c
+C 0x8418 J
+C 0x841d j
+C 0x8422 Cualquier otra tecla no vale
+C 0x8440 Se quita la cuenta que guardo el bucle de la portada (0x99CC): el ret vuelve a quien llamo a la portada
+C 0x8441 0: GTSTCK y GTTRIG leeran los cursores y el espacio
+C 0x8443 El mando: 0 los cursores, 1 la palanca
+C 0x8447 Lo mismo
+C 0x8448 1: la palanca del puerto 1
+C 0x844a El mando: 0 los cursores, 1 la palanca
+C 0x9000 Fondo y borde
+C 0x9003 BAKCLR y BDRCLR: los dos en negro
+C 0x9006 SCREEN 2
+C 0x9008 SCRMOD, el modo en que cree estar la BIOS
+C 0x9140 Cero puntos
+C 0x9143 Los puntos, entre 10
+C 0x9146 Tres vidas
+C 0x9148 Las vidas
+C 0x914b La fase y el nivel empiezan en 0 y se suman al entrar
+C 0x914e La fase
+C 0x9151 El nivel: la fase hasta la 10 y luego 7, 8, 9, 10...
+C 0x9154 Aun no hay vida extra
+C 0x9157 80
+C 0x915a 80, la energia por debajo de la cual un golpe tumba
+C 0x915d La fase
+C 0x9160 Fase siguiente
+C 0x9161 La fase
+C 0x9164 El nivel: la fase hasta la 10 y luego 7, 8, 9, 10...
+C 0x9168 El nivel: la fase hasta la 10 y luego 7, 8, 9, 10...
+C 0x916b Primero, los murcielagos
+C 0x916e Los murcielagos: 1 salen, 0xFF ya no salen mas, 0 toca piratas
+C 0x9171 -42: Jackie viene en la barca, 42 pasos antes del suelo
+C 0x9174 Por donde va Jackie en la cueva, en pasos
+C 0x9177 El nivel: la fase hasta la 10 y luego 7, 8, 9, 10...
+C 0x917b Del nivel 10 no se pasa
+C 0x917f y se vuelve al 7: 7, 8, 9, 10, 7...
+C 0x9182 El nivel: la fase hasta la 10 y luego 7, 8, 9, 10...
+C 0x9185 La fase
+C 0x9188 Dos por la fase
+C 0x9189 y tres mas: 5 piratas en la fase 1, 7 en la 2...
+C 0x918c Los piratas que quedan (KAIZOKU)
+C 0x918f Pantalla, letreros y energia entera
+C 0x9192 No queda nadie de la fase anterior
+C 0x9195 La tabla de rumbos: 1 a la derecha, 0xFF a la izquierda, 0 no hay nadie
+C 0x9198 El rumbo del segundo enemigo
+C 0x919b El rumbo del tercero
+C 0x919e Columna 2, fila 14
+C 0x91a1 La popa de la barca
+C 0x91a4 En blanco
+C 0x91a9 Lo que falta para llegar al suelo
+C 0x91ad cambiado de signo, positivo
+C 0x91b3 Cada tres pasos
+C 0x91bd y par o impar (HL se queda con el resto)
+C 0x91c0 las dos figuras de Jackie remando, 0x43 y 0x44
+C 0x91c4 Columna 12: el resto de la barca
+C 0x91cc El resto de dividir entre tres
+C 0x91d0 Dos de cada tres pasos solo esperan
+C 0x91d2 y uno suena el remo, que tarda lo mismo
+C 0x91da La cueva se mueve un paso
+C 0x91dd Por donde va Jackie en la cueva, en pasos
+C 0x91e0 Hasta que llega al 0
+C 0x91e4 Borra la barca con la figura vacia
+C 0x91e7 Transparente
+C 0x91fa Once nop donde hubo codigo
+C 0x9205 Primer paso, y de pie
+C 0x9207 El paso de Jackie, 1 a 4
+C 0x920a La figura de Jackie
+C 0x920d Todo lo demas a 0: salto, patadas, serie de golpes y caida
+C 0x9210 La velocidad del salto
+C 0x9213 La altura del salto, en negativo
+C 0x9216 1 o 2, hay una patada a medias
+C 0x9219 Que punetazo de la serie toca, 1 a 4
+C 0x921c Se pone a 0 y nadie la lee
+C 0x921f 0 en pie; 1 tumbado boca arriba; 2 boca abajo
+C 0x9222 1 si el enemigo que toca es el jefe
+C 0x9225 Columna 0x12, fila 13
+C 0x9228 Mientras suena la melodia Jackie va de fondo, no de sprites; 0x9B0D lo borra
+C 0x922a La figura de Jackie
+C 0x9230 30 turnos antes del primer enemigo
+C 0x9233 Turnos que faltan para el proximo enemigo
+C 0x9236 Todavia no hay jefe
+C 0x9239 Cual de los tres es el jefe; 0xFFFF, ninguno todavia
+C 0x923c El suelo, otra vez en su color
+C 0x923f Las seis palabras de columnas y rumbos a 0: no hay enemigos
+C 0x9242 La tabla de columnas de los tres enemigos
+C 0x9245 La columna del segundo enemigo
+C 0x9248 La columna del tercero
+C 0x924b La tabla de rumbos: 1 a la derecha, 0xFF a la izquierda, 0 no hay nadie
+C 0x924e El rumbo del segundo enemigo
+C 0x9251 El rumbo del tercero
+C 0x9254 La melodia de empezar
+C 0x925e Los colores de la fila 18
+C 0x9264 Azul claro
+C 0x926d Colores de las filas 2 a 8
+C 0x9273 Verde: las rayas de la cueva
+C 0x927b El dibujo del suelo que va corriendo
+C 0x927e 256 bytes: una fila
+C 0x9280 Vacio: es agua hasta que llegue la orilla
+C 0x9282 Byte a byte
+C 0x9283 256 veces
+C 0x9285 Amarillo
+C 0x928f Y la de abajo
+C 0x9295 La energia sube de 0
+C 0x9298 La energia de Jackie, de 0 a 400
+C 0x929b a 400, pintando la barra
+C 0x92a1 Los letreros
+C 0x92a4 y las cifras
+C 0x92a8 ENERGY, en azul
+C 0x92b0 SCORE, en rojo
+C 0x92b8 HI-SCORE, en magenta
+C 0x92c0 KAIZOKU, en azul oscuro
+C 0x92c8 STAGE, en azul claro
+C 0x92d0 JACKIE CHAN, en verde
+C 0x92d8 PONYCA, en rojo oscuro
+C 0x92e0 Los piratas que quedan (KAIZOKU)
+C 0x92e3 Columna 0x15, fila 22
+C 0x92e6 Azul oscuro
+C 0x92e8 Dos cifras
+C 0x92eb La fase
+C 0x92ee Columna 0x30, fila 22
+C 0x92f6 Las vidas
+C 0x92f9 Columna 0x1D, fila 23, junto a JACKIE CHAN
+C 0x92fe Una cifra
+C 0x9302 La figura del enemigo antes de este turno
+C 0x9305 La figura del enemigo antes de este turno
+C 0x9309 La energia de Jackie, de 0 a 400
+C 0x930c La energia de antes. Nadie la lee
+C 0x9310 La energia de Jackie, de 0 a 400
+C 0x9313 El tope
+C 0x9319 Entre 0 y 399 vale
+C 0x931b Si no, se quitan otros 1000 para saber por donde se salio
+C 0x9320 Un numero negativo es enorme sin signo: energia 0
+C 0x9322 Se paso de 400
+C 0x9325 La energia de Jackie, de 0 a 400
+C 0x932d La energia de Jackie, de 0 a 400
+C 0x9330 La barra: un pixel por cada 2 de energia
+C 0x9339 El cociente a HL
+C 0x933b En casillas enteras de 8 pixeles
+C 0x9341 Cuantas llenas
+C 0x9342 Desde la columna 0x0E, fila 0
+C 0x9345 Ninguna
+C 0x9349 El resto: los pixeles sueltos
+C 0x934c Las cinco primeras casillas, de 80 de energia, van en rojo oscuro
+C 0x9350 Rojo oscuro
+C 0x9354 Verde
+C 0x9356 Caracter 0x67: la casilla llena
+C 0x9359 Letra L de color A en B, C; B avanza 2
+C 0x935c Una menos
+C 0x935d Una casilla llena menos
+C 0x9360 Hasta pintarlas todas
+C 0x9363 Caracteres 0x5F a 0x66: de 0 a 7 pixeles
+C 0x9367 El mismo corte de color
+C 0x9375 El resto de la barra
+C 0x9376 hasta el borde derecho
+C 0x9379 Negro
+C 0x937b se borra con espacios
+C 0x9381 Otra casilla en blanco
+C 0x9383 30000
+C 0x9386 El mismo bucle
+C 0x9388 10000
+C 0x938b El mismo bucle
+C 0x938d 1000
+C 0x9390 El mismo bucle
+C 0x9392 100
+C 0x9396 Hasta que HL llegue a 0
+C 0x939b 1 si ya se dio la vida extra
+C 0x939e Solo hay una
+C 0x93a0 Ya se dio
+C 0x93a2 Los puntos, entre 10
+C 0x93a5 1000, que se lee como 10000
+C 0x93aa Aun no llega
+C 0x93ae 1 si ya se dio la vida extra
+C 0x93b1 Las vidas
+C 0x93b4 Una vida mas
+C 0x93b5 Un salto puesto encima del ld que guardaba las vidas: 0x9B18 lo hace y ademas repinta la cifra
+C 0x93b8 El record
+C 0x93bb Columna 0x32, fila 20
+C 0x93be Amarillo
+C 0x93c0 Con su cero
+C 0x93c3 Los puntos, entre 10
+C 0x93c6 Columna 0x10, fila 20
+C 0x93d2 Cinco cifras mas alla, el 0
+C 0x93d7 El caracter 0
+C 0x93df Las decenas de millar
+C 0x93e5 Los millares
+C 0x93eb Las centenas
+C 0x93f1 Las decenas
+C 0x93f7 Las unidades
+C 0x9400 HL entre DE
+C 0x9403 el cociente
+C 0x9405 y de el, el resto de dividir entre 10
+C 0x940b Mas el caracter 0
+C 0x940f La posicion
+C 0x9410 que ya vuelve con la columna siguiente
+C 0x9415 El ultimo byte del dibujo del suelo
+C 0x9418 El byte de la casilla
+C 0x941c y el de la casilla de su derecha
+C 0x941d RRD: pasa media casilla de una a otra
+C 0x941f Vuelve una fila atras: 8 y 1 mas
+C 0x9425 Hasta dar la vuelta
+C 0x9426 Por debajo de 0x8300
+C 0x9428 Hasta la primera casilla
+C 0x942a Entra media casilla por la izquierda
+C 0x942d Jackie esta 20 medias casillas mas alla del borde
+C 0x9433 Se mira el signo
+C 0x9438 Si el borde esta en tierra, sale suelo
+C 0x943a Si no, agua
+C 0x943d Las 8 filas de la casilla
+C 0x9446 0 o 1 al azar
+C 0x944d La media casilla, llena
+C 0x9453 o sin el pixel de la derecha: la junta de las piedras
+C 0x9455 La casilla de la izquierda
+C 0x945e Un paso menos
+C 0x9463 El primer byte
+C 0x9466 El byte de la casilla
+C 0x9467 y el de la casilla de su derecha
+C 0x946b RLD: pasa media casilla de la derecha a la izquierda
+C 0x9470 Y vuelve
+C 0x9473 y se guarda en la derecha
+C 0x9475 Hasta la ultima casilla
+C 0x9476 0x83F8 es la ultima
+C 0x9478 Aun no
+C 0x947a 0 o 1 al azar
+C 0x9481 Llena
+C 0x9487 o con la junta
+C 0x9489 Entra por la derecha
+C 0x948e La media casilla que entra
+C 0x9490 Las 8 filas
+C 0x9492 Un paso mas
+C 0x9496 Para que los enemigos se corran lo mismo
+C 0x9499 Por donde va Jackie en la cueva, en pasos
+C 0x949c Por donde va
+C 0x949d Por donde va Jackie en la cueva, en pasos
+C 0x94a0 -100 a 209
+C 0x94a7 Pasados los 210 pasos ya no hay mas plano: la cueva se queda quieta
+C 0x94ac El paso
+C 0x94b0 Pinta las rayas de la cueva
+C 0x94be El dibujo del suelo
+C 0x94c1 a la fila 18
+C 0x94c7 Arriba y abajo se ve moverse porque son 256 bytes de golpe
+C 0x9535 El PSG, en silencio
+C 0x9538 Registro 7
+C 0x953a Solo el tono del canal A
+C 0x953f Registro 8
+C 0x9541 Volumen al maximo
+C 0x9546 Tres veces
+C 0x9549 De 0x29 a 0x8B
+C 0x954c El periodo del tono, cada vez mas largo: baja
+C 0x954f Registro 0: el tono fino. El 1 se queda a 0
+C 0x9554 Dos esperas de 100 vueltas
+C 0x955b Una nota mas grave
+C 0x955c Hasta 100
+C 0x9561 Otro barrido
+C 0x9566 Y se calla
+C 0x9569 El PSG, en silencio
+C 0x956c Registro 7
+C 0x956e Solo el tono del canal A
+C 0x9573 Registro 8
+C 0x9575 Volumen al maximo
+C 0x957a De 5 a 19
+C 0x957e Su cuadrado
+C 0x9584 HL por BC
+C 0x9587 Registro 1: el tono, parte alta
+C 0x958d Registro 0: la parte baja
+C 0x9593 200 vueltas
+C 0x9599 Y entre medias
+C 0x959a otro tono, 100 mas ese numero
+C 0x95a2 con la parte alta a 0
+C 0x95a9 200 vueltas mas
+C 0x95b0 El siguiente
+C 0x95b1 Hasta 20
+C 0x95b5 Y se calla
+C 0x95b8 El PSG, en silencio
+C 0x95bb Registro 7
+C 0x95bd Solo el tono del canal A
+C 0x95c2 Registro 8
+C 0x95c4 Volumen al maximo
+C 0x95c9 De 1 a 29
+C 0x95cd Su cuadrado
+C 0x95d3 HL por BC
+C 0x95d6 Registro 1
+C 0x95dc Registro 0
+C 0x95e2 200 vueltas
+C 0x95e8 Y entre medias
+C 0x95ec otro tono, 300 mas ese numero
+C 0x95f0 Registro 1
+C 0x95f6 Registro 0
+C 0x95fc 200 vueltas mas
+C 0x9603 El siguiente
+C 0x9604 Hasta 30
+C 0x9608 Y se calla
+C 0x960b El PSG, en silencio
+C 0x960e Registro 7
+C 0x9610 Solo el tono del canal A
+C 0x9615 Registro 8
+C 0x9617 Volumen al maximo
+C 0x961c Tres veces
+C 0x961f De 1 a 29
+C 0x9623 Un tono fijo, 0x1C8
+C 0x962a Registro 1
+C 0x9631 1000 vueltas
+C 0x9634 Y despues se pretende
+C 0x9635 otro: 100 menos el triple del numero, cada vez mas agudo
+C 0x963d Solo la parte baja: la alta sigue en 1
+C 0x9642 1000 vueltas
+C 0x9646 El siguiente
+C 0x9647 Hasta 30
+C 0x964c Otra vez
+C 0x9650 Y se calla
+C 0x9653 El PSG, en silencio
+C 0x9656 Registro 7
+C 0x9658 Solo el tono del canal A
+C 0x965d Registro 8
+C 0x965f Volumen al maximo
+C 0x9664 De 1 a 3
+C 0x966a Por 64
+C 0x9670 y 1000 mas: cada ronda, mas grave
+C 0x9674 De 1 a 19
+C 0x967b Un poco mas grave cada vez
+C 0x967c Registro 1
+C 0x9682 Registro 0
+C 0x9688 2000 vueltas
+C 0x968e Registro 1 a 0
+C 0x9697 y un tono agudo entre medias
+C 0x9698 200 menos el triple del numero
+C 0x969f Registro 0
+C 0x96a4 1000 vueltas
+C 0x96a9 El siguiente
+C 0x96aa Hasta 20
+C 0x96af La siguiente ronda
+C 0x96b0 Hasta la tercera
+C 0x96b4 Y se calla
+C 0x96b7 El PSG, en silencio
+C 0x96ba Registro 7
+C 0x96bc Solo el tono del canal A
+C 0x96c1 Registro 8
+C 0x96c3 Volumen al maximo
+C 0x96c8 De 0 a 50
+C 0x96ce El periodo, de 500 a 550: el grito baja un poco
+C 0x96d2 Registro 1
+C 0x96d8 Registro 0
+C 0x96de 1000 vueltas
+C 0x96e2 El siguiente
+C 0x96e3 Hasta 51
+C 0x96e7 De 5 a 44
+C 0x96f0 Su cuadrado
+C 0x96f3 mas uno: se hunde
+C 0x96f4 Registro 1
+C 0x96fa Registro 0
+C 0x9700 1000 vueltas
+C 0x9704 El siguiente
+C 0x9705 Hasta 45
+C 0x9709 Y se calla
+C 0x970c El PSG, en silencio
+C 0x970f Registro 7
+C 0x9711 Solo el tono del canal A
+C 0x9716 Registro 8
+C 0x9718 Volumen al maximo
+C 0x971d De 1 a 5
+C 0x9723 Por ocho
+C 0x9726 y 2000 mas: muy grave
+C 0x972a Registro 1
+C 0x9730 Registro 0
+C 0x9736 4000 vueltas: el remo marca el paso de la entrada
+C 0x9743 El siguiente
+C 0x9744 Hasta 6
+C 0x9748 Y se calla
+C 0x9946 Los colores de las filas 0 a 6
+C 0x994c Rojo oscuro
+C 0x9951 Seis filas
+C 0x9953 El rotulo grande
+C 0x9956 desde la fila 0, casilla 4
+C 0x995a 23 casillas
+C 0x9967 La fila siguiente del dibujo
+C 0x9968 y de la pantalla
+C 0x9974 Los colores de las filas 8 a 21
+C 0x997a En blanco
+C 0x997f Doce filas
+C 0x9981 El retrato
+C 0x9984 desde la fila 8, casilla 2
+C 0x9988 16 casillas
+C 0x9992 La fila siguiente del dibujo
+C 0x9996 y de la pantalla
+C 0x99a2 COPYRIGHT
+C 0x99a5 Azul claro
+C 0x99aa JACKIE CHAN
+C 0x99ad Rojo claro
+C 0x99b2 IN
+C 0x99b5 Azul
+C 0x99ba PROJECT A
+C 0x99bd Amarillo claro
+C 0x99c2 El キカク TOHO-TOWA de abajo
+C 0x99c5 Azul
+C 0x99ca 150 esperas antes de cambiar de pantalla
+C 0x99cd Solo la barra espaciadora: el boton de la palanca no vale
+C 0x99d2 Pulsada
+C 0x99d7 10000 vueltas
+C 0x99dd Se borra todo menos el rotulo
+C 0x99e8 ERES JACKIE CHAN
+C 0x99eb Azul claro
+C 0x99f0 TU MISION ES ACABAR CON LOS PIRATAS DE LA CUEVA
+C 0x99f3 Azul claro
+C 0x99f8 CUIDADO CON LOS VAMPIROS
+C 0x99fb Azul claro
+C 0x9a00 Y VENCE A SU JEFE, ROO
+C 0x9a03 Azul claro
+C 0x9a08 PRESS SPACE KEY
+C 0x9a0b En blanco
+C 0x9a10 Otras 150 esperas
+C 0x9a13 La barra espaciadora
+C 0x9a18 Pulsada
+C 0x9a1d 10000 vueltas
+C 0x9a23 La tercera pantalla, desde cero
+C 0x9a26 KEY FUNCTION
+C 0x9a29 Azul claro
+C 0x9a2e Las teclas de arriba
+C 0x9a31 Amarillo
+C 0x9a36 Las de en medio
+C 0x9a3e Las de abajo
+C 0x9a46 PUNCH HIT
+C 0x9a49 Azul oscuro
+C 0x9a4e 10 PTS.
+C 0x9a56 KICK HIT
+C 0x9a59 Rojo
+C 0x9a5e 20 PTS.
+C 0x9a66 ARRANGED BY
+C 0x9a69 Verde
+C 0x9a6e T.OTSUKA
+C 0x9a76 PRESS SPACE KEY
+C 0x9a7e Izquierda y arriba
+C 0x9a81 el codazo hacia atras
+C 0x9a89 Arriba
+C 0x9a8c el salto
+C 0x9a94 Derecha y arriba
+C 0x9a97 el punetazo
+C 0x9a9f Izquierda
+C 0x9aa2 andar
+C 0x9aaa El espacio
+C 0x9aad la guardia alta
+C 0x9ab5 Derecha
+C 0x9ab8 andar
+C 0x9ac0 Izquierda y abajo
+C 0x9ac3 la patada hacia atras
+C 0x9acb Abajo
+C 0x9ace agacharse: la guardia baja
+C 0x9ad6 Derecha y abajo
+C 0x9ad9 la patada
+C 0x9ae1 Espacio y abajo
+C 0x9ae4 el golpe al caido
+C 0x9aec 200 esperas
+C 0x9aef La barra espaciadora
+C 0x9af4 Pulsada
+C 0x9af9 10000 vueltas
+C 0x9aff Y otra vez la portada: no hay demostracion
+C 0x9b08 Columna 0x12, fila 13
+C 0x9b0d La figura vacia: borra lo que hubiera donde va Jackie
+C 0x9b18 Las vidas
+C 0x9b1b Repinta la cifra
+C 0x9b1e Y sigue pintando los puntos
+C 0x9b40 La cueva, quieta mientras no se diga otra cosa
+C 0x9b42 Lo que se ha movido la cueva en este turno: 1, 0xFF o 0
+C 0x9b45 Con la energia a 0
+C 0x9b4c y los pies en el suelo
+C 0x9b51 pierde la vida
+C 0x9b54 0 en pie; 1 tumbado boca arriba; 2 boca abajo
+C 0x9b59 En pie
+C 0x9b5b La altura del salto, en negativo
+C 0x9b60 En el aire, primero cae
+C 0x9b62 Se acabo la patada
+C 0x9b64 1 o 2, hay una patada a medias
+C 0x9b67 Tumbado
+C 0x9b69 La energia de Jackie, de 0 a 400
+C 0x9b6c Con menos de 60 de energia
+C 0x9b70 Se incorpora
+C 0x9b72 Con menos de 70
+C 0x9b76 De rodillas
+C 0x9b7a Esa figura es la misma en las dos caidas
+C 0x9b7c 0 en pie; 1 tumbado boca arriba; 2 boca abajo
+C 0x9b81 Si cayo boca abajo
+C 0x9b83 las dos figuras de al lado, 0x14 y 0x15
+C 0x9b86 La figura de Jackie
+C 0x9b89 Recupera 5 por turno
+C 0x9b8f La energia de Jackie, de 0 a 400
+C 0x9b92 y con 80
+C 0x9b97 ya se levanta
+C 0x9b99 0 en pie; 1 tumbado boca arriba; 2 boca abajo
+C 0x9b9f El mando: 0 los cursores, 1 la palanca
+C 0x9ba2 De 0 a 8, como STICK
+C 0x9ba5 La direccion que se aprieta, de 0 a 8 como en STICK
+C 0x9ba8 La altura del salto, en negativo
+C 0x9bad En el aire no se obedece nada mas que la patada
+C 0x9bb0 1 o 2, hay una patada a medias
+C 0x9bb5 Hay una patada a medias: la segunda mitad
+C 0x9bba 1 o 2, hay una patada a medias
+C 0x9bbd El mando: 0 los cursores, 1 la palanca
+C 0x9bc0 El disparo
+C 0x9bc4 La direccion que se aprieta, de 0 a 8 como en STICK
+C 0x9bc7 Sin direccion
+C 0x9bcc Solo el disparo: guardia alta
+C 0x9bd1 Se corta la serie de punetazos
+C 0x9bd3 Que punetazo de la serie toca, 1 a 4
+C 0x9bd8 Abajo
+C 0x9bdd Abajo y disparo: el golpe al caido
+C 0x9be2 Abajo solo: agacharse
+C 0x9be6 El disparo con cualquier otra direccion: guardia alta
+C 0x9beb La direccion que se aprieta, de 0 a 8 como en STICK
+C 0x9bee Izquierda
+C 0x9bf2 La cueva va a la derecha
+C 0x9bf7 La direccion que se aprieta, de 0 a 8 como en STICK
+C 0x9bfa Derecha
+C 0x9bfe La cueva va a la izquierda
+C 0x9c01 El paso de Jackie, 1 a 4
+C 0x9c05 Cuatro pasos
+C 0x9c0b El paso de Jackie, 1 a 4
+C 0x9c0e Las figuras 1 a 4 son el paso
+C 0x9c11 Andar tambien descansa: 4
+C 0x9c1a Quieto recupera 5
+C 0x9c23 La direccion que se aprieta, de 0 a 8 como en STICK
+C 0x9c26 Arriba
+C 0x9c2b La figura de Jackie
+C 0x9c2e Solo desde la guardia, que es estar quieto
+C 0x9c33 -12: sube 12 pixeles, luego 8, luego 4
+C 0x9c36 La velocidad del salto
+C 0x9c3c La altura del salto, en negativo
+C 0x9c3f 1 o 2, hay una patada a medias
+C 0x9c42 Cuesta 30
+C 0x9c48 Borra a Jackie: es de sprites y se va a mover
+C 0x9c4a La figura de Jackie
+C 0x9c50 La altura del salto, en negativo
+C 0x9c53 La velocidad del salto
+C 0x9c57 Sube o baja
+C 0x9c58 La altura del salto, en negativo
+C 0x9c5b La gravedad: 4 menos cada turno
+C 0x9c5f La velocidad del salto
+C 0x9c62 Encogido en el aire
+C 0x9c64 La figura de Jackie
+C 0x9c67 La direccion que se aprieta, de 0 a 8 como en STICK
+C 0x9c6a Derecha y abajo en el aire
+C 0x9c6e 1 o 2, hay una patada a medias
+C 0x9c71 una sola vez por salto
+C 0x9c77 1 o 2, hay una patada a medias
+C 0x9c7a Cuesta 25
+C 0x9c80 La patada voladora
+C 0x9c82 La figura de Jackie
+C 0x9c8b La altura del salto, en negativo
+C 0x9c8e Ha llegado al suelo
+C 0x9c94 1 o 2, hay una patada a medias
+C 0x9c97 La figura de Jackie
+C 0x9c9a Sin patada no hay nada que mirar
+C 0x9c9f Los murcielagos: 1 salen, 0xFF ya no salen mas, 0 toca piratas
+C 0x9ca2 Contra los murcielagos es aparte
+C 0x9ca6 Los tres piratas, uno por uno
+C 0x9ca8 Que enemigo toca: 0, 1 o 2
+C 0x9cac El doble, para entrar en las tablas
+C 0x9caf El doble, para entrar en las tablas
+C 0x9cb3 La tabla de figuras de los enemigos
+C 0x9cb7 Su figura
+C 0x9cb8 La figura del enemigo antes de este turno
+C 0x9cbb La altura del salto, en negativo
+C 0x9cbe En el suelo
+C 0x9cc2 o a 19 pixeles como mucho
+C 0x9cc6 La tabla de columnas de los tres enemigos
+C 0x9cca Su columna
+C 0x9ccb De la 0x15 a la 0x17: justo a su derecha
+C 0x9cd3 La figura del enemigo antes de este turno
+C 0x9cd6 El que se agacha se libra
+C 0x9cda El que esta en el suelo, tambien
+C 0x9cde Con la guardia alta
+C 0x9ce0 solo pierde 5
+C 0x9ce4 40 si le da de lleno
+C 0x9ce6 La tabla de energias
+C 0x9cea Su energia
+C 0x9ceb Se le quita
+C 0x9ced 20 puntos
+C 0x9cf2 Los puntos, entre 10
+C 0x9cfe Que enemigo toca: 0, 1 o 2
+C 0x9d02 Los tres
+C 0x9d0b Que enemigo toca: 0, 1 o 2
+C 0x9d0f El doble, para entrar en las tablas
+C 0x9d12 El doble, para entrar en las tablas
+C 0x9d16 La tabla de columnas de los tres enemigos
+C 0x9d1a Su columna
+C 0x9d1b De la columna 0x17
+C 0x9d1f a la 0x19
+C 0x9d23 La tabla de alturas de los murcielagos
+C 0x9d27 Su altura
+C 0x9d28 A ras de suelo no se le da
+C 0x9d2d La altura del salto, en negativo
+C 0x9d30 El murcielago, entre 7 y 12 pixeles mas alto que el salto
+C 0x9d35 y no mas
+C 0x9d3a 20 puntos, y los del murcielago
+C 0x9d3f Los puntos, entre 10
+C 0x9d45 Que enemigo toca: 0, 1 o 2
+C 0x9d49 Los tres
+C 0x9d50 La direccion que se aprieta, de 0 a 8 como en STICK
+C 0x9d53 Izquierda y abajo
+C 0x9d57 La figura de Jackie
+C 0x9d5c Solo desde la guardia
+C 0x9d5f 1: patada hacia atras a medias
+C 0x9d61 1 o 2, hay una patada a medias
+C 0x9d64 Levanta la pierna
+C 0x9d66 La figura de Jackie
+C 0x9d69 Cuesta 15
+C 0x9d72 La direccion que se aprieta, de 0 a 8 como en STICK
+C 0x9d75 Derecha y abajo
+C 0x9d7a La figura de Jackie
+C 0x9d7f Solo desde la guardia
+C 0x9d82 2: patada a la derecha a medias
+C 0x9d84 1 o 2, hay una patada a medias
+C 0x9d87 Levanta la pierna
+C 0x9d8b 1 o 2, hay una patada a medias
+C 0x9d8e De que lado
+C 0x9d90 Ya no esta a medias
+C 0x9d92 1 o 2, hay una patada a medias
+C 0x9d97 La patada hacia atras
+C 0x9d99 La figura de Jackie
+C 0x9da2 Los murcielagos: 1 salen, 0xFF ya no salen mas, 0 toca piratas
+C 0x9da5 Contra los murcielagos no vale: no hay ninguno detras
+C 0x9daa Los tres piratas
+C 0x9dac Que enemigo toca: 0, 1 o 2
+C 0x9db0 El doble, para entrar en las tablas
+C 0x9db3 El doble, para entrar en las tablas
+C 0x9db7 La tabla de columnas de los tres enemigos
+C 0x9dbb Su columna
+C 0x9dbc De la columna 0x0D
+C 0x9dc0 a la 0x0E: justo a su izquierda
+C 0x9dc4 La tabla de figuras de los enemigos
+C 0x9dc8 Su figura
+C 0x9dc9 La figura del enemigo antes de este turno
+C 0x9dcc Agachado
+C 0x9dd0 o en el suelo, se libra
+C 0x9dd4 20 puntos
+C 0x9dd9 Los puntos, entre 10
+C 0x9de2 La figura del enemigo antes de este turno
+C 0x9de5 Con la guardia alta
+C 0x9de7 5
+C 0x9deb 25 si le da de lleno
+C 0x9ded El doble, para entrar en las tablas
+C 0x9df1 La tabla de energias
+C 0x9df5 Su energia
+C 0x9df6 Se le quita
+C 0x9dfb Que enemigo toca: 0, 1 o 2
+C 0x9dff Que enemigo toca: 0, 1 o 2
+C 0x9e02 Los tres
+C 0x9e09 La pierna estirada
+C 0x9e0b La figura de Jackie
+C 0x9e14 Los murcielagos: 1 salen, 0xFF ya no salen mas, 0 toca piratas
+C 0x9e17 Contra los murcielagos
+C 0x9e1c Los tres piratas
+C 0x9e1e Que enemigo toca: 0, 1 o 2
+C 0x9e22 El doble, para entrar en las tablas
+C 0x9e25 El doble, para entrar en las tablas
+C 0x9e29 La tabla de columnas de los tres enemigos
+C 0x9e2d Su columna
+C 0x9e2e Las columnas 0x16
+C 0x9e32 y 0x17
+C 0x9e36 La tabla de figuras de los enemigos
+C 0x9e3a Su figura
+C 0x9e3b La figura del enemigo antes de este turno
+C 0x9e3e Agachado
+C 0x9e42 o en el suelo, se libra
+C 0x9e46 20 puntos
+C 0x9e4b Los puntos, entre 10
+C 0x9e54 La figura del enemigo antes de este turno
+C 0x9e57 Con la guardia alta
+C 0x9e59 5
+C 0x9e5d 30 si le da de lleno
+C 0x9e5f El doble, para entrar en las tablas
+C 0x9e63 La tabla de energias
+C 0x9e67 Su energia
+C 0x9e68 Se le quita
+C 0x9e6d Que enemigo toca: 0, 1 o 2
+C 0x9e71 Que enemigo toca: 0, 1 o 2
+C 0x9e74 Los tres
+C 0x9e7d Que enemigo toca: 0, 1 o 2
+C 0x9e81 El doble, para entrar en las tablas
+C 0x9e84 El doble, para entrar en las tablas
+C 0x9e88 La tabla de columnas de los tres enemigos
+C 0x9e8c Su columna
+C 0x9e8d De la columna 0x17
+C 0x9e91 a la 0x19
+C 0x9e95 La tabla de alturas de los murcielagos
+C 0x9e99 Su altura
+C 0x9e9a Solo a 16 pixeles de altura
+C 0x9e9e 20 puntos, y los del murcielago
+C 0x9ea3 Los puntos, entre 10
+C 0x9ea9 Que enemigo toca: 0, 1 o 2
+C 0x9ead Que enemigo toca: 0, 1 o 2
+C 0x9eb0 Los tres
+C 0x9eb7 La direccion que se aprieta, de 0 a 8 como en STICK
+C 0x9eba Abajo
+C 0x9ebe Agachado
+C 0x9ec0 Cuesta 3 por turno
+C 0x9ec3 La figura de Jackie
+C 0x9ecc La pierna y los brazos por delante
+C 0x9ece Cuesta 4 por turno
+C 0x9ed3 La direccion que se aprieta, de 0 a 8 como en STICK
+C 0x9ed6 Izquierda y arriba
+C 0x9eda La figura de Jackie
+C 0x9edf Solo desde la guardia
+C 0x9ee2 Cuesta 10
+C 0x9ee8 El codazo hacia atras
+C 0x9eea La figura de Jackie
+C 0x9ef3 Los murcielagos: 1 salen, 0xFF ya no salen mas, 0 toca piratas
+C 0x9ef6 Contra los murcielagos no vale
+C 0x9efb Los tres piratas
+C 0x9efd Que enemigo toca: 0, 1 o 2
+C 0x9f01 El doble, para entrar en las tablas
+C 0x9f04 El doble, para entrar en las tablas
+C 0x9f08 La tabla de columnas de los tres enemigos
+C 0x9f0c Su columna
+C 0x9f0d Solo en la columna 0x0E
+C 0x9f11 La tabla de figuras de los enemigos
+C 0x9f15 Su figura
+C 0x9f16 La figura del enemigo antes de este turno
+C 0x9f19 Agachado
+C 0x9f1d o en el suelo, se libra
+C 0x9f21 10 puntos
+C 0x9f25 Los puntos, entre 10
+C 0x9f2e La figura del enemigo antes de este turno
+C 0x9f31 Con la guardia alta
+C 0x9f33 5
+C 0x9f37 27 si le da de lleno
+C 0x9f39 El doble, para entrar en las tablas
+C 0x9f3d La tabla de energias
+C 0x9f41 Su energia
+C 0x9f42 Se le quita
+C 0x9f47 Que enemigo toca: 0, 1 o 2
+C 0x9f4b Los tres
+C 0x9f53 La direccion que se aprieta, de 0 a 8 como en STICK
+C 0x9f56 Derecha y arriba
+C 0x9f5b La figura de Jackie
+C 0x9f5e Agachado no se puede: primero se levanta
+C 0x9f63 Cuesta 5
+C 0x9f69 Que punetazo de la serie toca, 1 a 4
+C 0x9f6d Cuatro tiempos
+C 0x9f73 Que punetazo de la serie toca, 1 a 4
+C 0x9f76 El cuarto es como el segundo
+C 0x9f7c Las figuras: 0x0F, 0x10, 0x11, 0x10
+C 0x9f7e La figura de Jackie
+C 0x9f84 Que punetazo de la serie toca, 1 a 4
+C 0x9f87 En los tiempos pares recoge el brazo
+C 0x9f8c y no pega
+C 0x9f94 Los murcielagos: 1 salen, 0xFF ya no salen mas, 0 toca piratas
+C 0x9f97 A son 0 si no hay murcielagos
+C 0x9f9c Los tres murcielagos
+C 0x9f9e Que enemigo toca: 0, 1 o 2
+C 0x9fa2 El doble, para entrar en las tablas
+C 0x9fa5 El doble, para entrar en las tablas
+C 0x9fa9 La tabla de columnas de los tres enemigos
+C 0x9fad Su columna
+C 0x9fae De la columna 0x16
+C 0x9fb2 a la 0x19
+C 0x9fb6 La tabla de alturas de los murcielagos
+C 0x9fba Su altura
+C 0x9fbb Solo a 24 pixeles de altura
+C 0x9fbf 10 puntos, y los del murcielago
+C 0x9fc3 Los puntos, entre 10
+C 0x9fc9 Que enemigo toca: 0, 1 o 2
+C 0x9fcd Que enemigo toca: 0, 1 o 2
+C 0x9fd0 Los tres
+C 0x9fd9 Que enemigo toca: 0, 1 o 2
+C 0x9fdd El doble, para entrar en las tablas
+C 0x9fe0 El doble, para entrar en las tablas
+C 0x9fe4 La tabla de columnas de los tres enemigos
+C 0x9fe8 Su columna
+C 0x9fe9 De la columna 0x15
+C 0x9fed a la 0x17
+C 0x9ff1 La tabla de figuras de los enemigos
+C 0x9ff5 Su figura
+C 0x9ff6 La figura del enemigo antes de este turno
+C 0x9ff9 Agachado
+C 0x9ffd o en el suelo, se libra
+C 0xa001 10 puntos
+C 0xa005 Los puntos, entre 10
+C 0xa00e La figura del enemigo antes de este turno
+C 0xa011 Con la guardia alta
+C 0xa013 5
+C 0xa017 20 si le da de lleno
+C 0xa019 El doble, para entrar en las tablas
+C 0xa01d La tabla de energias
+C 0xa021 Su energia
+C 0xa022 Se le quita
+C 0xa027 Que enemigo toca: 0, 1 o 2
+C 0xa02b Los tres
+C 0xa034 Que punetazo de la serie toca, 1 a 4
+C 0xa03a La figura de Jackie
+C 0xa03d Solo desde la guardia
+C 0xa042 Cuesta 15
+C 0xa048 De rodillas, golpeando el suelo
+C 0xa04a La figura de Jackie
+C 0xa053 Los murcielagos: 1 salen, 0xFF ya no salen mas, 0 toca piratas
+C 0xa056 Contra los murcielagos
+C 0xa05a Los tres piratas
+C 0xa05c Que enemigo toca: 0, 1 o 2
+C 0xa060 El doble, para entrar en las tablas
+C 0xa063 El doble, para entrar en las tablas
+C 0xa067 La tabla de columnas de los tres enemigos
+C 0xa06b Su columna
+C 0xa06c De la columna 0x12
+C 0xa070 a la 0x17
+C 0xa074 La tabla de figuras de los enemigos
+C 0xa078 Su figura
+C 0xa079 Solo si esta tumbado del todo y a la derecha: el tumbado a la izquierda es la figura 0x31 y no cuenta
+C 0xa07d 10 puntos
+C 0xa081 Los puntos, entre 10
+C 0xa084 La tabla de energias
+C 0xa088 Su energia
+C 0xa089 Le quita 22
+C 0xa095 Que enemigo toca: 0, 1 o 2
+C 0xa099 Los tres
+C 0xa0a2 Que enemigo toca: 0, 1 o 2
+C 0xa0a6 El doble, para entrar en las tablas
+C 0xa0a9 El doble, para entrar en las tablas
+C 0xa0ad La tabla de columnas de los tres enemigos
+C 0xa0b1 Su columna
+C 0xa0b2 De la columna 0x12
+C 0xa0b6 a la 0x17
+C 0xa0ba La tabla de alturas de los murcielagos
+C 0xa0be Su altura
+C 0xa0bf Solo a ras de suelo
+C 0xa0c3 10 puntos, y los del murcielago
+C 0xa0c7 Los puntos, entre 10
+C 0xa0cd Que enemigo toca: 0, 1 o 2
+C 0xa0d1 Que enemigo toca: 0, 1 o 2
+C 0xa0d4 Los tres
+C 0xa0db La guardia: quieto, y de ella salen casi todos los golpes
+C 0xa0dd La figura de Jackie
+C 0xa0e6 La altura del salto, en negativo
+C 0xa0e9 La fila de arriba, en pixeles
+C 0xa0ed Siempre en la misma columna
+C 0xa0f0 La figura de Jackie
+C 0xa0fe El nivel: la fase hasta la 10 y luego 7, 8, 9, 10...
+C 0xa101 30 por el nivel
+C 0xa109 y 300 como mucho
+C 0xa111 300
+C 0xa117 Los puntos se guardan entre 10
+C 0xa11d Los puntos, entre 10
+C 0xa121 Los puntos, entre 10
+C 0xa124 El doble, para entrar en las tablas
+C 0xa128 La tabla de columnas de los tres enemigos
+C 0xa12c Donde estaba
+C 0xa12d una casilla a la derecha
+C 0xa130 Su altura
+C 0xa135 en positivo
+C 0xa13b en filas
+C 0xa141 Desde la fila 16 hacia arriba
+C 0xa146 Amarillo
+C 0xa149 Pinta los puntos ahi
+C 0xa14c Suena
+C 0xa14f y se borra
+C 0xa152 Jackie otra vez
+C 0xa155 El doble, para entrar en las tablas
+C 0xa159 La tabla de rumbos: 1 a la derecha, 0xFF a la izquierda, 0 no hay nadie
+C 0xa15d Ya no esta
+C 0xa15f La tabla de columnas de los tres enemigos
+C 0xa165 El marcador
+C 0xa169 Lo que se ha movido la cueva en este turno: 1, 0xFF o 0
+C 0xa16c Si la cueva se movio, eso ya llevo su tiempo
+C 0xa170 Tres nop: habia otra espera de 1000 vueltas, y esta version la quito
+C 0xa173 Si no, 2000 vueltas para que dure lo mismo
+C 0xa179 El nivel: la fase hasta la 10 y luego 7, 8, 9, 10...
+C 0xa17c Cuatro por el nivel
+C 0xa17f 46 menos eso, por 100 vueltas: del nivel 1 al 10 baja de 42 a 6
+C 0xa188 Hasta 0
+C 0xa18c Por donde va
+C 0xa18f Tres pasos por detras de la orilla
+C 0xa197 se cae al agua
+C 0xa19a Los murcielagos: 1 salen, 0xFF ya no salen mas, 0 toca piratas
+C 0xa19f Los piratas
+C 0xa1a2 Por donde va Jackie en la cueva, en pasos
+C 0xa1a5 A los 130 pasos
+C 0xa1ab justos
+C 0xa1ad ya no salen mas murcielagos
+C 0xa1af Los murcielagos: 1 salen, 0xFF ya no salen mas, 0 toca piratas
+C 0xa1b5 Que enemigo toca: 0, 1 o 2
+C 0xa1b8 Que enemigo toca: 0, 1 o 2
+C 0xa1bb Dos por el numero
+C 0xa1bc El doble, para entrar en las tablas
+C 0xa1bf La tabla de rumbos
+C 0xa1c3 Su rumbo
+C 0xa1c6 Este vive
+C 0xa1c9 Si no lo hay, una espera para que el turno dure igual
+C 0xa1cc Turnos que faltan para el proximo enemigo
+C 0xa1cf Falta para el siguiente
+C 0xa1d3 Turnos que faltan para el proximo enemigo
+C 0xa1d9 El nivel: la fase hasta la 10 y luego 7, 8, 9, 10...
+C 0xa1dc Medio nivel
+C 0xa1e2 De 10 para abajo
+C 0xa1e8 Uno de cada tantos turnos, al azar
+C 0xa1ee No toca
+C 0xa1f1 Los murcielagos: 1 salen, 0xFF ya no salen mas, 0 toca piratas
+C 0xa1f4 Ya no salen mas
+C 0xa1f9 De 0 a 6
+C 0xa1fc al azar
+C 0xa1ff por 8 pixeles
+C 0xa202 hacia arriba
+C 0xa205 El doble, para entrar en las tablas
+C 0xa209 Su altura, de 0 a 48
+C 0xa20e La tabla de columnas de los tres enemigos
+C 0xa212 Entra por la derecha
+C 0xa214 La tabla de rumbos: 1 a la derecha, 0xFF a la izquierda, 0 no hay nadie
+C 0xa218 Vive
+C 0xa21a La tabla de figuras de los enemigos
+C 0xa21e Con las alas abiertas
+C 0xa220 El nivel: la fase hasta la 10 y luego 7, 8, 9, 10...
+C 0xa224 El siguiente, 15 menos el nivel turnos despues
+C 0xa227 Turnos que faltan para el proximo enemigo
+C 0xa22c Se borra
+C 0xa22f El doble, para entrar en las tablas
+C 0xa233 Lo que se ha movido la cueva en este turno: 1, 0xFF o 0
+C 0xa237 La tabla de columnas de los tres enemigos
+C 0xa23b Su columna
+C 0xa23c Dos medias casillas a la izquierda
+C 0xa23e y lo que se haya movido la cueva
+C 0xa240 Se sale por la izquierda
+C 0xa244 o por la derecha
+C 0xa248 La tabla de rumbos: 1 a la derecha, 0xFF a la izquierda, 0 no hay nadie
+C 0xa24e La tabla de columnas de los tres enemigos
+C 0xa257 Se pinta con la figura de antes
+C 0xa25a El doble, para entrar en las tablas
+C 0xa25e La tabla de figuras de los enemigos
+C 0xa262 Su figura
+C 0xa263 Alterna las dos figuras, 0x40 y 0x41
+C 0xa26d El doble, para entrar en las tablas
+C 0xa271 La tabla de columnas de los tres enemigos
+C 0xa275 Su columna
+C 0xa276 Solo muerde en las columnas 0x13
+C 0xa27a 0x14
+C 0xa27e y 0x15
+C 0xa283 La altura del salto, en negativo
+C 0xa288 Jackie en el aire es aparte
+C 0xa28c Cuentas
+C 0xa28f Segun la figura de Jackie
+C 0xa292 Agachado
+C 0xa296 La figura de Jackie
+C 0xa299 o con las patadas de atras y el golpe al caido, que son bajas
+C 0xa2a1 16 pixeles menos
+C 0xa2a3 Cuentas
+C 0xa2a6 La figura de Jackie
+C 0xa2a9 Tumbado
+C 0xa2ad 24 pixeles menos
+C 0xa2af Cuentas
+C 0xa2b2 Cuentas
+C 0xa2b5 De pie le alcanza a 32 pixeles de altura; agachado, a 16; tumbado, a 8
+C 0xa2b9 El doble, para entrar en las tablas
+C 0xa2bd La tabla de alturas de los murcielagos
+C 0xa2c1 Su altura
+C 0xa2c2 A ras de suelo muerde siempre
+C 0xa2c6 Mas alto, pasa por encima
+C 0xa2cb La tabla de alturas de los murcielagos
+C 0xa2cf Su altura
+C 0xa2d0 La altura del salto, en negativo
+C 0xa2d3 Pasa por debajo de sus pies
+C 0xa2d4 Falla
+C 0xa2d8 25 pixeles de Jackie
+C 0xa2da Pasa por encima de su cabeza
+C 0xa2db Falla
+C 0xa2e0 Quita 100, la cuarta parte de la energia
+C 0xa2e9 El doble, para entrar en las tablas
+C 0xa2ed La tabla de alturas de los murcielagos
+C 0xa2f1 Y sigue por lo alto, a 48 pixeles
+C 0xa2f3 La tabla de columnas de los tres enemigos
+C 0xa2f7 Su columna
+C 0xa2f8 una casilla mas alla
+C 0xa300 Que enemigo toca: 0, 1 o 2
+C 0xa304 Que enemigo toca: 0, 1 o 2
+C 0xa307 Los tres
+C 0xa30c Los murcielagos: 1 salen, 0xFF ya no salen mas, 0 toca piratas
+C 0xa30f Mientras no se acaben
+C 0xa314 hay que esperar a que se vayan los tres
+C 0xa31c El rumbo del segundo enemigo
+C 0xa324 El rumbo del tercero
+C 0xa32c Ahora, los piratas
+C 0xa32e Los murcielagos: 1 salen, 0xFF ya no salen mas, 0 toca piratas
+C 0xa334 El doble, para entrar en las tablas
+C 0xa338 La tabla de alturas de los murcielagos
+C 0xa33d La misma referencia que Jackie, 0x68
+C 0xa343 en filas
+C 0xa349 El doble, para entrar en las tablas
+C 0xa34d La tabla de columnas de los tres enemigos
+C 0xa352 Magenta
+C 0xa358 La figura 0 esta vacia
+C 0xa361 El doble, para entrar en las tablas
+C 0xa365 La tabla de figuras de los enemigos
+C 0xa372 0 en pie; 1 tumbado boca arriba; 2 boca abajo
+C 0xa375 Si cayo boca abajo
+C 0xa377 Tumbado boca arriba
+C 0xa37b o boca abajo
+C 0xa37d La figura de Jackie
+C 0xa386 Jackie desaparece
+C 0xa388 La figura de Jackie
+C 0xa38e Columna 0x0C, fila 14
+C 0xa394 La figura 0x13 en blanco, tres medias casillas a la izquierda
+C 0xa39a El chapuzon
+C 0xa39d y la vida que se va
+C 0xa3a0 Se borra
+C 0xa3a7 Transparente
+C 0xa3ac Tres pasos a la derecha: vuelve a la orilla
+C 0xa3ba Se borra
+C 0xa3bc La figura de Jackie
+C 0xa3c2 Cuatro nop donde hubo codigo
+C 0xa3c9 La melodia de perder
+C 0xa3cf Las vidas
+C 0xa3d3 Las vidas
+C 0xa3df Borra las filas 9 a 17: ahi estan los enemigos
+C 0xa3ea Las vidas
+C 0xa3ed Era la ultima
+C 0xa3f2 Energia entera
+C 0xa3f8 Sigue por donde iba: ni la cueva ni los piratas que quedan vuelven atras
+C 0xa3fb Los puntos, entre 10
+C 0xa3fe El record
+C 0xa403 Record
+C 0xa407 Los puntos, entre 10
+C 0xa40a El record
+C 0xa413 En rojo
+C 0xa415 GAME OVER
+C 0xa41b 255 esperas de 2000 vueltas
+C 0xa424 La barra espaciadora
+C 0xa42d o el boton de la palanca
+C 0xa438 Se acabo el tiempo
+C 0xa43c Vuelve a la portada
+C 0xa440 Sin pasar por la portada, con el mismo mando
+C 0xa471 Lo borra
+C 0xa475 y lo deja en la columna 0x16
+C 0xa489 La altura del salto, en negativo
+C 0xa48f La altura del salto
+C 0xa491 Siempre en la misma columna
+C 0xa493 La figura de Jackie
+C 0xa4a1 El doble, para entrar en las tablas
+C 0xa4a5 La tabla de columnas de los tres enemigos
+C 0xa4aa Fila 13
+C 0xa4b0 Magenta
+C 0xa4b2 La figura 0 esta vacia
+C 0xa4bb El doble, para entrar en las tablas
+C 0xa4bf La tabla de figuras de los enemigos
+C 0xa4c3 Los piratas, tal cual
+C 0xa4c5 y en magenta
+C 0xa4c7 1 si el enemigo que toca es el jefe
+C 0xa4cc No es el jefe
+C 0xa4ce El jefe tiene sus figuras 0x1C mas alla
+C 0xa4d0 y va en azul
+C 0xa4d4 La figura
+C 0xa4db Los tres, uno por uno
+C 0xa4dd Que enemigo toca: 0, 1 o 2
+C 0xa4e1 El doble, para entrar en las tablas
+C 0xa4e4 Que enemigo toca: 0, 1 o 2
+C 0xa4e8 Cual de los tres es el jefe; 0xFFFF, ninguno todavia
+C 0xa4ec Si es el jefe
+C 0xa4f0 se apunta
+C 0xa4f2 1 si el enemigo que toca es el jefe
+C 0xa4f5 El doble, para entrar en las tablas
+C 0xa4f9 La tabla de rumbos: 1 a la derecha, 0xFF a la izquierda, 0 no hay nadie
+C 0xa4fd Su rumbo
+C 0xa500 Este esta
+C 0xa503 Si no, una espera para que el turno dure igual
+C 0xa506 Turnos que faltan para el proximo enemigo
+C 0xa50b Ya toca
+C 0xa50e Turnos que faltan para el proximo enemigo
+C 0xa514 Los piratas que quedan (KAIZOKU)
+C 0xa517 El ultimo pirata de la fase es el jefe
+C 0xa51b Cual de los tres es el jefe; 0xFFFF, ninguno todavia
+C 0xa51e Si 0x9082 aun es 0xFF no hay jefe
+C 0xa520 Ya ha salido
+C 0xa522 Sera este
+C 0xa525 Cual de los tres es el jefe; 0xFFFF, ninguno todavia
+C 0xa52a 1 si el enemigo que toca es el jefe
+C 0xa52f El nivel: la fase hasta la 10 y luego 7, 8, 9, 10...
+C 0xa533 50 menos el nivel
+C 0xa53d Uno de cada tantos turnos
+C 0xa53f No toca
+C 0xa542 Los piratas que quedan (KAIZOKU)
+C 0xa547 No queda ninguno
+C 0xa54a 0 o 1 al azar
+C 0xa551 por dos
+C 0xa552 menos uno: 1 por la izquierda, 0xFF por la derecha
+C 0xa553 El doble, para entrar en las tablas
+C 0xa557 La tabla de rumbos: 1 a la derecha, 0xFF a la izquierda, 0 no hay nadie
+C 0xa55c Por donde va Jackie en la cueva, en pasos
+C 0xa563 A menos de 20 pasos de la orilla
+C 0xa569 a la izquierda hay agua: por la derecha
+C 0xa56b Cual de los tres es el jefe; 0xFFFF, ninguno todavia
+C 0xa56f Que enemigo toca: 0, 1 o 2
+C 0xa573 El jefe, tambien por la derecha
+C 0xa575 El doble, para entrar en las tablas
+C 0xa579 La tabla de rumbos: 1 a la derecha, 0xFF a la izquierda, 0 no hay nadie
+C 0xa57f La tabla de rumbos: 1 a la derecha, 0xFF a la izquierda, 0 no hay nadie
+C 0xa582 El doble, para entrar en las tablas
+C 0xa587 Su rumbo
+C 0xa58a Columna 2
+C 0xa58e o 0x34
+C 0xa590 La tabla de columnas de los tres enemigos
+C 0xa595 La tabla del paso de cada enemigo, 0 a 3
+C 0xa599 El primer paso
+C 0xa59b La tabla de alturas de los murcielagos
+C 0xa59f Esto es de los murcielagos
+C 0xa5a1 La tabla de lo que esta haciendo cada uno
+C 0xa5a5 Anda
+C 0xa5a7 El siguiente, 10 turnos despues como poco
+C 0xa5a9 Turnos que faltan para el proximo enemigo
+C 0xa5ac La tabla de figuras de los enemigos
+C 0xa5b0 Sin figura todavia
+C 0xa5b2 El nivel: la fase hasta la 10 y luego 7, 8, 9, 10...
+C 0xa5b5 16 por el nivel
+C 0xa5b9 y 80 mas
+C 0xa5bc Cual de los tres es el jefe; 0xFFFF, ninguno todavia
+C 0xa5c0 Que enemigo toca: 0, 1 o 2
+C 0xa5c4 No es el jefe
+C 0xa5c6 El jefe
+C 0xa5c8 70 mas, en un byte: en el nivel 7 da la vuelta y se queda en 6, y con menos de 49 no se tiene en pie (0xA684)
+C 0xa5cc El doble, para entrar en las tablas
+C 0xa5d0 La tabla de energias
+C 0xa5d4 Su energia
+C 0xa5d5 La tabla de energias con que empezaron
+C 0xa5d9 y su tope
+C 0xa5da El doble, para entrar en las tablas
+C 0xa5de La tabla de energias
+C 0xa5e2 Su energia
+C 0xa5e3 De 230 para arriba es que ha bajado de 0. Fallo: en el nivel 10 empiezan con 240, y el jefe con 230 en el 5 y 246 en el 6: caen nada mas salir
+C 0xa5e5 Sigue vivo
+C 0xa5e8 El doble, para entrar en las tablas
+C 0xa5ec La tabla de columnas de los tres enemigos
+C 0xa5f0 Su columna
+C 0xa5f1 La tabla de figuras de los enemigos
+C 0xa5f5 De que lado esta
+C 0xa5f7 Tumbado, a la derecha
+C 0xa5fb o a la izquierda
+C 0xa5fd El nivel: la fase hasta la 10 y luego 7, 8, 9, 10...
+C 0xa600 50 por el nivel
+C 0xa606 y 50 mas: 100 en el nivel 1
+C 0xa60a 1 si el enemigo que toca es el jefe
+C 0xa60f No es el jefe
+C 0xa611 El jefe, 300 mas
+C 0xa615 Cuentas
+C 0xa618 Los puntos se guardan entre 10
+C 0xa61e Los puntos, entre 10
+C 0xa622 Los puntos, entre 10
+C 0xa628 El doble, para entrar en las tablas
+C 0xa62c La tabla de columnas de los tres enemigos
+C 0xa631 Dos casillas a la derecha
+C 0xa634 Fila 16
+C 0xa636 Amarillo claro
+C 0xa638 Cuentas
+C 0xa63b Lo que ha valido, encima de el
+C 0xa641 Jackie otra vez
+C 0xa647 El doble, para entrar en las tablas
+C 0xa64b La tabla de columnas de los tres enemigos
+C 0xa651 La tabla de rumbos: 1 a la derecha, 0xFF a la izquierda, 0 no hay nadie
+C 0xa65a Los piratas que quedan (KAIZOKU)
+C 0xa65d El ultimo es el jefe
+C 0xa661 1 si el enemigo que toca es el jefe
+C 0xa666 y hasta que caiga el no se descuenta
+C 0xa669 Los piratas que quedan (KAIZOKU)
+C 0xa66e Ya estaba a 0
+C 0xa672 Los piratas que quedan (KAIZOKU)
+C 0xa675 KAIZOKU
+C 0xa67b 1 si el enemigo que toca es el jefe
+C 0xa67e El jefe: 8
+C 0xa682 por tres
+C 0xa684 25 los piratas y 49 el jefe
+C 0xa686 Cuentas
+C 0xa689 El doble, para entrar en las tablas
+C 0xa68d La tabla de energias
+C 0xa692 Su energia
+C 0xa694 Tiene mas: sigue de pie
+C 0xa697 La tabla de lo que esta haciendo cada uno
+C 0xa69b Deja lo que estuviera haciendo
+C 0xa69d A dos del umbral
+C 0xa6a2 de rodillas
+C 0xa6a6 a cuatro
+C 0xa6a9 si no, tumbado
+C 0xa6ad o sentado
+C 0xa6af La tabla de columnas de los tres enemigos
+C 0xa6b3 Su columna
+C 0xa6b4 De que lado esta
+C 0xa6ba Las figuras de la izquierda, 0x0E mas alla
+C 0xa6bd El doble, para entrar en las tablas
+C 0xa6c1 La tabla de figuras de los enemigos
+C 0xa6c6 1 si el enemigo que toca es el jefe
+C 0xa6ca Recupera 2 por turno; el jefe, 4
+C 0xa6cd La tabla de energias
+C 0xa6d1 Su energia
+C 0xa6d4 La tabla de columnas de los tres enemigos
+C 0xa6d8 Su columna
+C 0xa6db Mirara hacia la derecha
+C 0xa6df o hacia la izquierda: se levanta y se aleja
+C 0xa6e1 La tabla de rumbos: 1 a la derecha, 0xFF a la izquierda, 0 no hay nadie
+C 0xa6e9 El doble, para entrar en las tablas
+C 0xa6ed La tabla de columnas de los tres enemigos
+C 0xa6f1 Lo que se ha movido la cueva en este turno: 1, 0xFF o 0
+C 0xa6f5 Se corre con la cueva
+C 0xa6f8 Se sale por la izquierda
+C 0xa6fe La tabla de alturas de los murcielagos
+C 0xa702 (de los murcielagos)
+C 0xa70a 1 si el enemigo que toca es el jefe
+C 0xa712 El doble, para entrar en las tablas
+C 0xa716 La tabla de columnas de los tres enemigos
+C 0xa71a Su columna
+C 0xa71b El jefe demasiado cerca
+C 0xa720 se aparta
+C 0xa727 El nivel: la fase hasta la 10 y luego 7, 8, 9, 10...
+C 0xa72d El nivel entre 3
+C 0xa733 1 si el enemigo que toca es el jefe
+C 0xa736 y 2 mas si es el jefe
+C 0xa738 La destreza de los piratas: el nivel entre 3, y 2 mas si es el jefe
+C 0xa73b El doble, para entrar en las tablas
+C 0xa73f La tabla de columnas de los tres enemigos
+C 0xa743 Su columna
+C 0xa744 La columna del enemigo
+C 0xa747 La tabla de figuras de los enemigos
+C 0xa74b Su figura
+C 0xa74c La figura del enemigo antes de este turno
+C 0xa74f La tabla de rumbos: 1 a la derecha, 0xFF a la izquierda, 0 no hay nadie
+C 0xa753 Su rumbo
+C 0xa754 El rumbo del enemigo
+C 0xa757 La tabla de lo que esta haciendo cada uno
+C 0xa75b Lo que esta haciendo
+C 0xa75c Ya estaba haciendo algo
+C 0xa761 La figura de Jackie
+C 0xa764 Jackie esta tumbado boca arriba
+C 0xa768 o boca abajo
+C 0xa76c La columna del enemigo
+C 0xa76f Justo a su derecha
+C 0xa773 o a su izquierda
+C 0xa775 No lo tiene al lado: anda
+C 0xa778 De rodillas, golpeando hacia la derecha
+C 0xa77d De rodillas, golpeando hacia la izquierda
+C 0xa77f La tabla de figuras de los enemigos
+C 0xa78d Quita 80. Tumbado tiene menos de 60: lo mata
+C 0xa793 Los demas ya no se mueven en este turno
+C 0xa795 Que enemigo toca: 0, 1 o 2
+C 0xa79b 1 o 2, hay una patada a medias
+C 0xa79e Jackie prepara una patada hacia atras
+C 0xa7a2 La columna del enemigo
+C 0xa7a5 A su izquierda
+C 0xa7a7 Una columna mas cerca
+C 0xa7ad El rumbo del enemigo
+C 0xa7b0 o llegando
+C 0xa7b4 La destreza de los piratas: el nivel entre 3, y 2 mas si es el jefe
+C 0xa7b8 7 menos la destreza
+C 0xa7be Uno de cada tantos
+C 0xa7c6 0 o 1
+C 0xa7cd La guardia alta (0x28) o la baja (0x29)
+C 0xa7cf El doble, para entrar en las tablas
+C 0xa7d3 La tabla de figuras de los enemigos
+C 0xa7db 1 o 2, hay una patada a medias
+C 0xa7de Jackie prepara la patada
+C 0xa7e2 Que punetazo de la serie toca, 1 a 4
+C 0xa7e5 o lleva una serie de punetazos
+C 0xa7e9 La columna del enemigo
+C 0xa7ec A su derecha
+C 0xa7f4 El rumbo del enemigo
+C 0xa7f7 o llegando
+C 0xa7fb La destreza de los piratas: el nivel entre 3, y 2 mas si es el jefe
+C 0xa7ff 7 menos la destreza
+C 0xa805 Uno de cada tantos
+C 0xa80d 0 o 1
+C 0xa814 La guardia alta (0x1A) o la baja (0x1B)
+C 0xa816 El doble, para entrar en las tablas
+C 0xa81a La tabla de figuras de los enemigos
+C 0xa822 El doble, para entrar en las tablas
+C 0xa826 La tabla de lo que esta haciendo cada uno
+C 0xa82a Lo que esta haciendo
+C 0xa82b Patada a medias
+C 0xa830 Nada
+C 0xa834 Golpe por la derecha
+C 0xa83a La figura de Jackie
+C 0xa83d A Jackie en el suelo no se le ataca asi
+C 0xa842 La destreza de los piratas: el nivel entre 3, y 2 mas si es el jefe
+C 0xa846 8 menos la destreza
+C 0xa84c Uno de cada tantos
+C 0xa852 No le toca atacar: anda
+C 0xa855 La columna del enemigo
+C 0xa858 De la columna 0x15
+C 0xa85c a la 0x17
+C 0xa860 El doble, para entrar en las tablas
+C 0xa864 La tabla de figuras de los enemigos
+C 0xa868 En guardia, 0x1F: es el aviso
+C 0xa86a La tabla de lo que esta haciendo cada uno
+C 0xa86e Golpe preparado
+C 0xa870 La figura del enemigo antes de este turno
+C 0xa873 El primer turno solo se pone en guardia
+C 0xa875 Se queda en guardia
+C 0xa878 Uno de cada tres
+C 0xa881 Dos de cada tres, punetazo
+C 0xa883 una patada
+C 0xa887 La tabla de figuras de los enemigos
+C 0xa88b Levanta la pierna
+C 0xa88d La tabla de lo que esta haciendo cada uno
+C 0xa891 y en el turno que viene pega
+C 0xa89b 0, golpe alto; 1, golpe bajo
+C 0xa8a1 La columna del enemigo
+C 0xa8a6 De la columna 0x0D
+C 0xa8ab a la 0x0F
+C 0xa8ae El doble, para entrar en las tablas
+C 0xa8b2 La tabla de figuras de los enemigos
+C 0xa8b6 En guardia, 0x2D: es el aviso
+C 0xa8b8 La tabla de lo que esta haciendo cada uno
+C 0xa8bc Golpe preparado
+C 0xa8be La figura del enemigo antes de este turno
+C 0xa8c1 El primer turno solo se pone en guardia
+C 0xa8c3 Se queda en guardia
+C 0xa8c6 Uno de cada tres
+C 0xa8cf Dos de cada tres, punetazo
+C 0xa8d1 una patada
+C 0xa8d5 La tabla de figuras de los enemigos
+C 0xa8d9 Levanta la pierna
+C 0xa8db La tabla de lo que esta haciendo cada uno
+C 0xa8df y en el turno que viene pega
+C 0xa8e9 0, golpe alto; 1, golpe bajo
+C 0xa8ef El doble, para entrar en las tablas
+C 0xa8f3 La tabla de lo que esta haciendo cada uno
+C 0xa8f7 Lo que esta haciendo
+C 0xa8f8 0 por la derecha, 1 por la izquierda
+C 0xa8fa 0, golpe alto; 1, golpe bajo
+C 0xa8fd Y despues, a andar
+C 0xa902 14 figuras de una mano a otra
+C 0xa909 0x1D o 0x2B: la pierna estirada
+C 0xa90b La tabla de figuras de los enemigos
+C 0xa90e El doble, para entrar en las tablas
+C 0xa917 0, golpe alto; 1, golpe bajo
+C 0xa91a Por ocho
+C 0xa91d 0, golpe alto; 1, golpe bajo
+C 0xa921 De la 0x15 a la 0x17, o de la 0x0D a la 0x0F
+C 0xa925 La columna del enemigo
+C 0xa929 Llega
+C 0xa931 No llega
+C 0xa934 La altura del salto, en negativo
+C 0xa939 En el suelo
+C 0xa93b o a menos de 16 pixeles
+C 0xa940 La figura de Jackie
+C 0xa943 Agachado se libra
+C 0xa948 Tumbado, tambien
+C 0xa94d Y con las patadas hacia atras
+C 0xa957 o el golpe al caido, que son bajas
+C 0xa95c Con la guardia alta
+C 0xa95e pierde 10
+C 0xa963 y si no, 50
+C 0xa96c La energia de Jackie, de 0 a 400
+C 0xa96f 80, la energia por debajo de la cual un golpe tumba
+C 0xa973 Con 80 o mas aguanta de pie
+C 0xa976 Aguanta
+C 0xa979 Si no, al suelo
+C 0xa97b 0 en pie; 1 tumbado boca arriba; 2 boca abajo
+C 0xa97e La columna del enemigo
+C 0xa981 Si le pegan por la izquierda
+C 0xa986 cae boca abajo
+C 0xa988 0 en pie; 1 tumbado boca arriba; 2 boca abajo
+C 0xa98e El doble, para entrar en las tablas
+C 0xa992 La tabla de lo que esta haciendo cada uno
+C 0xa996 0, golpe alto; 1, golpe bajo
+C 0xa99b 1 o 2: sigue preparado para repetir
+C 0xa99f 14 figuras de una mano a otra
+C 0xa9a6 0x1E o 0x2C
+C 0xa9ac 0 o 1
+C 0xa9b1 y la otra mano, dos figuras mas alla
+C 0xa9b3 El doble, para entrar en las tablas
+C 0xa9b7 La tabla de figuras de los enemigos
+C 0xa9c2 0, golpe alto; 1, golpe bajo
+C 0xa9c5 Por ocho
+C 0xa9c8 0, golpe alto; 1, golpe bajo
+C 0xa9cc De la 0x15 a la 0x17, o de la 0x0D a la 0x0F
+C 0xa9d0 La columna del enemigo
+C 0xa9d4 Llega
+C 0xa9df La altura del salto, en negativo
+C 0xa9e4 En el suelo
+C 0xa9e7 o a menos de 16 pixeles
+C 0xa9ec La figura de Jackie
+C 0xa9ef Agachado se libra
+C 0xa9f4 Tumbado, tambien
+C 0xa9f9 Y con las patadas hacia atras
+C 0xaa03 o el golpe al caido
+C 0xaa08 Uno de cada tres
+C 0xaa11 lo vuelve a intentar
+C 0xaa14 Lo deja
+C 0xaa17 Con la guardia alta
+C 0xaa19 pierde 5
+C 0xaa1e y si no, 35
+C 0xaa27 La energia de Jackie, de 0 a 400
+C 0xaa2a 80, la energia por debajo de la cual un golpe tumba
+C 0xaa2f Con 80 o mas aguanta de pie
+C 0xaa31 Aguanta
+C 0xaa34 Si no, al suelo
+C 0xaa36 0 en pie; 1 tumbado boca arriba; 2 boca abajo
+C 0xaa39 La columna del enemigo
+C 0xaa3c Si le pegan por la izquierda
+C 0xaa41 cae boca abajo
+C 0xaa43 0 en pie; 1 tumbado boca arriba; 2 boca abajo
+C 0xaa4d Dos de cada tres repite
+C 0xaa4f Repite
+C 0xaa52 El doble, para entrar en las tablas
+C 0xaa56 La tabla de lo que esta haciendo cada uno
+C 0xaa5a Lo que hacia, a 0
+C 0xaa5c Un nop detras: aqui hubo otra instruccion
+C 0xaa60 El doble, para entrar en las tablas
+C 0xaa64 La tabla de columnas de los tres enemigos
+C 0xaa68 Su columna
+C 0xaa69 A la derecha de Jackie no hay agua
+C 0xaa6d Tres medias casillas mas alla de su borde
+C 0xaa71 La fila 18, la del suelo
+C 0xaa77 Hay suelo
+C 0xaa7c El doble, para entrar en las tablas
+C 0xaa80 La tabla de rumbos: 1 a la derecha, 0xFF a la izquierda, 0 no hay nadie
+C 0xaa84 Es agua: se da la vuelta hacia la derecha
+C 0xaa89 El doble, para entrar en las tablas
+C 0xaa8d La tabla de columnas de los tres enemigos
+C 0xaa91 Su columna
+C 0xaa93 De media casilla a pixeles: el byte del dibujo
+C 0xaa95 La fila 18
+C 0xaa9b Hay suelo debajo
+C 0xaa9d Se queda en tierra
+C 0xaa9f La siguiente media casilla
+C 0xaaa0 Seis medias casillas de agua
+C 0xaaa1 Las seis de la figura
+C 0xaaa3 Sigue mirando
+C 0xaaa8 El doble, para entrar en las tablas
+C 0xaaac La tabla de columnas de los tres enemigos
+C 0xaab0 Su columna
+C 0xaab1 Tres casillas a la izquierda
+C 0xaab5 Fila 14
+C 0xaab8 Tumbado
+C 0xaabb Magenta
+C 0xaac0 El chapuzon
+C 0xaac3 y el de pirata vencido
+C 0xaac7 Azul claro
+C 0xaac9 Se borra
+C 0xaacf Un pirata menos, pero sin puntos
+C 0xaad5 El doble, para entrar en las tablas
+C 0xaad9 La tabla de lo que esta haciendo cada uno
+C 0xaadd Lo que esta haciendo
+C 0xaae0 Preparando un golpe no anda
+C 0xaae3 Solo se corre con la cueva
+C 0xaae8 La tabla de rumbos: 1 a la derecha, 0xFF a la izquierda, 0 no hay nadie
+C 0xaaec Su rumbo
+C 0xaaed Una media casilla hacia donde vaya
+C 0xaaee La tabla de columnas de los tres enemigos
+C 0xaaf2 Su columna
+C 0xaaf4 menos lo que se haya movido la cueva
+C 0xaaf6 La tabla de columnas de los tres enemigos
+C 0xaafa Su columna
+C 0xaafb De la columna 0x12
+C 0xaaff a la 0x16: encima de Jackie
+C 0xab03 La tabla de columnas de los tres enemigos
+C 0xab07 Se queda en la 0x16
+C 0xab09 La tabla de rumbos: 1 a la derecha, 0xFF a la izquierda, 0 no hay nadie
+C 0xab0d y se aparta
+C 0xab0f La tabla de columnas de los tres enemigos
+C 0xab13 Su columna
+C 0xab14 De la 0x0E
+C 0xab18 a la 0x11
+C 0xab1c Se queda en la 0x0E
+C 0xab1e La tabla de rumbos: 1 a la derecha, 0xFF a la izquierda, 0 no hay nadie
+C 0xab22 y se aparta
+C 0xab24 El doble, para entrar en las tablas
+C 0xab28 La tabla de columnas de los tres enemigos
+C 0xab2c Su columna
+C 0xab2d Por la izquierda
+C 0xab31 Por la derecha
+C 0xab35 La tabla de rumbos: 1 a la derecha, 0xFF a la izquierda, 0 no hay nadie
+C 0xab39 Se va, y no cuenta: vendra otro
+C 0xab3b 1 si el enemigo que toca es el jefe
+C 0xab3e Pero el jefe
+C 0xab42 da la vuelta
+C 0xab44 La tabla de columnas de los tres enemigos
+C 0xab48 y vuelve a entrar por la derecha
+C 0xab4a La tabla de rumbos: 1 a la derecha, 0xFF a la izquierda, 0 no hay nadie
+C 0xab4e Su rumbo
+C 0xab51 Se ha ido
+C 0xab54 La tabla de lo que esta haciendo cada uno
+C 0xab58 Lo que esta haciendo
+C 0xab5b Esta preparando un golpe
+C 0xab5e El nivel: la fase hasta la 10 y luego 7, 8, 9, 10...
+C 0xab64 Medio nivel
+C 0xab6b y 5
+C 0xab70 Uno de cada tantos
+C 0xab76 se piensa el rumbo
+C 0xab78 La energia de Jackie, de 0 a 400
+C 0xab7b 80, la energia por debajo de la cual un golpe tumba
+C 0xab80 Con Jackie por debajo de 80
+C 0xab84 lo piensa
+C 0xab87 uno de cada cinco mas
+C 0xab8f El doble, para entrar en las tablas
+C 0xab93 La tabla de columnas de los tres enemigos
+C 0xab97 Su columna
+C 0xab98 El 0x12 de Jackie menos su columna
+C 0xab9d Justo encima
+C 0xab9f Positivo: Jackie esta a su derecha
+C 0xaba7 La tabla de rumbos: 1 a la derecha, 0xFF a la izquierda, 0 no hay nadie
+C 0xabac La tabla de energias
+C 0xabaf Su energia
+C 0xabb0 Su energia
+C 0xabb3 entre 10
+C 0xabbb Al azar por debajo de eso
+C 0xabbf Cuanto menos le queda, mas facil
+C 0xabc3 El doble, para entrar en las tablas
+C 0xabc7 La tabla de rumbos: 1 a la derecha, 0xFF a la izquierda, 0 no hay nadie
+C 0xabcb Su rumbo
+C 0xabce es que se de la vuelta y huya
+C 0xabd0 El doble, para entrar en las tablas
+C 0xabd4 La tabla de energias
+C 0xabd8 Su energia
+C 0xabd9 1 si el enemigo que toca es el jefe
+C 0xabdc El jefe recupera 2 por turno y los demas 1
+C 0xabdf La tabla de energias con que empezaron
+C 0xabe3 Su tope
+C 0xabe4 Sin pasar de con lo que empezo
+C 0xabe7 La tabla de energias
+C 0xabec El doble, para entrar en las tablas
+C 0xabf0 La tabla del paso de cada enemigo, 0 a 3
+C 0xabf4 Su paso
+C 0xabf7 Cuatro pasos
+C 0xabfb El primero
+C 0xabfd otra vez
+C 0xac00 La tabla de columnas de los tres enemigos
+C 0xac04 Su columna
+C 0xac05 De que lado esta
+C 0xac07 A la derecha de Jackie mira a la izquierda: 0x16 a 0x19
+C 0xac0b y al reves, 0x24 a 0x27: siempre anda mirando a Jackie
+C 0xac0f La tabla de figuras de los enemigos
+C 0xac17 Que enemigo toca: 0, 1 o 2
+C 0xac1b Que enemigo toca: 0, 1 o 2
+C 0xac1e Los tres
+C 0xac23 Los piratas que quedan (KAIZOKU)
+C 0xac28 Quedan piratas por salir
+C 0xac2b y no debe quedar ninguno en pantalla
+C 0xac33 El rumbo del segundo enemigo
+C 0xac3b El rumbo del tercero
+C 0xac43 CONGRATULATION!
+C 0xac46 Azul claro
+C 0xac4b BONUS
+C 0xac4e Verde
+C 0xac53 El nivel: la fase hasta la 10 y luego 7, 8, 9, 10...
+C 0xac56 50 por el nivel
+C 0xac5c y 50 mas. Con el cero de pantalla, 1000 puntos en la fase 1
+C 0xac61 Columna 0x20, fila 12
+C 0xac6e Los puntos, entre 10
+C 0xac72 Los puntos, entre 10
+C 0xac75 La melodia de la fase acabada
+C 0xac81 No hay final: la siguiente
+C 0xace3 SCREEN 2
+C 0xace7 en el registro 0
+C 0xacea Sprites de 16 x 16
+C 0xacf1 HL por 8
+C 0xacf6 por 64
+C 0xacfb por 128
+C 0xacfc y sumados, por 200: lo que ocupa una figura
+C 0xacfe La figura 0
+C 0xad02 La fila 0 de casillas: la mitad de arriba de los sprites 0 a 2
+C 0xad05 La fila entera
+C 0xad08 La 1: la de abajo
+C 0xad0b La fila entera
+C 0xad0e La 2: los sprites 3 a 5
+C 0xad11 La fila entera
+C 0xad14 La 3
+C 0xad17 La fila entera
+C 0xad1a La 4: los sprites 6 a 8, que se quedan a medias
+C 0xad1d La fila entera
+C 0xad22 Por 4: a pixeles
+C 0xad27 La X de los sprites 0, 3 y 6
+C 0xad3c 16 pixeles a la derecha
+C 0xad41 Los sprites 1, 4 y 7
+C 0xad56 16 mas
+C 0xad5b Los sprites 2, 5 y 8
+C 0xad71 La Y del VDP va una linea por encima
+C 0xad75 La Y de los sprites 0, 1 y 2
+C 0xad8a 16 pixeles mas abajo
+C 0xad8f Los sprites 3, 4 y 5
+C 0xada4 16 mas
+C 0xada9 Los sprites 6, 7 y 8
+C 0xadbe El dibujo de cada sprite
+C 0xadc0 Un fallo: escribe en la RAM, 0x1B02, y no en la VRAM. Ahi esta la ROM: no hace nada
+C 0xadc5 Blanco
+C 0xadca Cuatro casillas por sprite
+C 0xadcc Los nueve
+C 0xadd3 Cinco casillas
+C 0xadd5 Una casilla
+C 0xadd6 8 bytes
+C 0xade4 La casilla de al lado esta 16 bytes mas alla
+C 0xade9 Hasta las cinco
+C 0xae03 HL por 8
+C 0xae08 por 64
+C 0xae0d por 128
+C 0xae0e y sumados, por 200
+C 0xae10 La figura 0, saltadas sus dos primeras filas
+C 0xae1b La fila por 256
+C 0xae23 La columna
+C 0xae26 Par: cae en casilla entera
+C 0xae2a Impar: a media casilla
+C 0xae34 Se guarda el que se prueba
+C 0xae35 El doble del que se prueba
+C 0xae36 Con el doble basta: B es par
+C 0xae37 Es este
+C 0xae39 No era: uno menos
+C 0xae3f El numero de casilla
+C 0xae40 Por 2
+C 0xae41 por 4
+C 0xae42 por 8: los bytes de una casilla
+C 0xae43 y a BC
+C 0xae4b La direccion en la pantalla
+C 0xae4f Tres filas
+C 0xae51 Cinco casillas
+C 0xae5c La fila siguiente de la pantalla
+C 0xae62 y de la figura
+C 0xae6c Los colores estan 0x2000 mas alla
+C 0xae71 Tres filas
+C 0xae85 La casilla de su izquierda
+C 0xae8d Tres filas
+C 0xae90 Los 40 bytes de cinco casillas
+C 0xae93 Lo que hay en la pantalla
+C 0xae96 Se respeta su mitad izquierda
+C 0xae9a RLD: la mitad izquierda del dibujo se queda junto a ella
+C 0xae9d y la figura se deja como estaba
+C 0xaea2 La otra mitad
+C 0xaea3 a la casilla de al lado
+C 0xaeaa Vuelve a la primera, un byte mas abajo
+C 0xaeb2 La fila siguiente
+C 0xaebc Los colores
+C 0xaec1 Tres filas
+C 0xaec4 Seis casillas
+C 0xaf3e En silencio
+C 0xaf42 La nota
+C 0xaf43 0xFD: se acabo
+C 0xaf47 En silencio
+C 0xaf4c La letra, desde la @
+C 0xaf4e Dos bytes por nota
+C 0xaf56 La parte baja
+C 0xaf57 Registro 0
+C 0xaf5d La alta
+C 0xaf5e Registro 1
+C 0xaf63 Solo el tono del canal A
+C 0xaf65 Registro 7
+C 0xaf6a Volumen al maximo
+C 0xaf6c Registro 8
+C 0xaf73 La duracion
+C 0xaf74 La cifra
+C 0xaf76 Dos bytes por duracion
+C 0xaf7e En HL
+C 0xaf82 Hasta que HL llegue a 0
+C 0xaf84 (or ya lo dice: sobra)
+C 0xaf88 Una vuelta menos
+C 0xaf8c Otra nota
+C 0xafc6 Entre 0 no se divide
+C 0xafc9 Tres nop
+C 0xafcf Entre 1
+C 0xafd3 el cociente es el mismo HL
+C 0xafda A base de restas
+C 0xafe2 Se paso: la ultima no cuenta
+C 0xaff0 El numero que se suma
+C 0xaff2 Una suma menos de las que dice BC: la primera ya esta
+C 0xaff5 Se acabaron
+C 0xaff8 Otra vez
+C 0xb003 La columna
+C 0xb005 La fila
+C 0xb008 Se guarda el color
+C 0xb009 La letra
+C 0xb00a El final
+C 0xb010 Su numero
+C 0xb012 La escribe y avanza una casilla
+C 0xb015 La siguiente
+C 0xb024 La primera es el espacio
+C 0xb029 Por 8
+C 0xb02c Las letras
+C 0xb034 La fila por 256
+C 0xb03f Par: cae en casilla entera
+C 0xb043 Impar: a media casilla
+C 0xb04d Se guarda el que se prueba
+C 0xb04e El doble del que se prueba. Fallo: con la columna 0 sale en 0xB04B sin poner BC, y la letra se corre C lineas
+C 0xb04f Con el doble basta: B es par
+C 0xb050 Es este
+C 0xb052 No era: uno menos
+C 0xb058 El numero de casilla
+C 0xb059 Por 2
+C 0xb05a por 4
+C 0xb05b por 8: los bytes de una casilla
+C 0xb05c y a BC
+C 0xb06b Los 8 bytes, tal cual
+C 0xb070 Los colores estan 0x2000 mas alla
+C 0xb084 8 bytes
+C 0xb087 Lo que hay en la pantalla
+C 0xb08a Se respeta su mitad izquierda
+C 0xb08e RLD: la mitad izquierda de la letra se queda junto a ella
+C 0xb091 y la letra se deja como estaba
+C 0xb096 La otra mitad
+C 0xb097 a la casilla de al lado
+C 0xb09e Vuelve a la primera, un byte mas abajo
+C 0xb0a9 Los colores
+C 0xb0ad de las dos casillas
+C 0xb0b4 Una casilla a la derecha
+C 0xb303 HL por 8
+C 0xb308 por 64
+C 0xb30d por 128
+C 0xb30e y sumados, por 200: lo que ocupa una figura
+C 0xb310 La figura 0
+C 0xb319 La fila por 256
+C 0xb321 La columna
+C 0xb324 Par: cae en casilla entera
+C 0xb328 Impar: a media casilla
+C 0xb332 Se guarda el que se prueba
+C 0xb333 El doble del que se prueba
+C 0xb334 Con el doble basta: B es par
+C 0xb335 Es este
+C 0xb337 No era: uno menos
+C 0xb33d El numero de casilla
+C 0xb33e Por 2
+C 0xb33f por 4
+C 0xb340 por 8: los bytes de una casilla
+C 0xb341 y a BC
+C 0xb349 La direccion en la pantalla
+C 0xb34d Cinco filas
+C 0xb34f Cinco casillas
+C 0xb35a La fila siguiente de la pantalla
+C 0xb360 y de la figura
+C 0xb36a Los colores estan 0x2000 mas alla
+C 0xb36f Cinco filas
+C 0xb383 La casilla de su izquierda
+C 0xb38b Cinco filas
+C 0xb38e Los 40 bytes de cinco casillas
+C 0xb391 Lo que hay en la pantalla
+C 0xb394 Se respeta su mitad izquierda
+C 0xb398 RLD: la mitad izquierda del dibujo se queda junto a ella
+C 0xb39b y la figura se deja como estaba
+C 0xb3a0 La otra mitad
+C 0xb3a1 a la casilla de al lado
+C 0xb3a8 Vuelve a la primera, un byte mas abajo
+C 0xb3b0 La fila siguiente
+C 0xb3ba Los colores
+C 0xb3bf Cinco filas
+C 0xb3c2 Seis casillas
+C 0xb40e El plano: una media casilla por byte
+C 0xb413 La fila 2
+C 0xb416 La mitad izquierda
+C 0xb417 8 bytes
+C 0xb41d Nada: la casilla se borra
+C 0xb425 1 sube, 2 baja
+C 0xb429 Baja
+C 0xb438 Que raya lleva
+C 0xb43a Nada: se queda como esta
+C 0xb43c La casilla siguiente
+C 0xb442 8 bytes
+C 0xb449 Baja
+C 0xb451 Lo que ya hay
+C 0xb456 mas la raya
+C 0xb45f El byte de plano siguiente
+C 0xb461 Hasta la fila 9
+C 0xb466 La fila no ha acabado
+C 0xb46a 290 medias casillas por fila: 64 en pantalla y otras 226
+C 0xb489 15625
+C 0xb48c La semilla por 15625
+C 0xb48f menos uno
+C 0xb493 Su byte alto, de 0 a 255
+C 0xb498 Con 0
+C 0xb49b la semilla vuelve a empezar. Nadie lo pide
+C 0xb49f por cuantos
+C 0xb4a2 y entre 256
+C 0xb4ac Sin parte alta, solo la baja
+C 0xb4b0 La parte baja
+C 0xb4b2 Un bit
+C 0xb4b7 Otro
+C 0xb4bc Otro
+C 0xb4c1 Otro
+C 0xb4c6 Otro
+C 0xb4cb Otro
+C 0xb4d0 Otro
+C 0xb4d5 El ultimo

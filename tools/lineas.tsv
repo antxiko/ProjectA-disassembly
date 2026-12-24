@@ -1,0 +1,10 @@
+10	El título del cargador: LODER, sin la A de LOADER	The loader's title: LODER, without the A in LOADER
+100	Pantalla de texto de 40 columnas, blanco sobre negro y sin las teclas de función	40-column text screen, white on black, without the function keys
+110	El rótulo	The title
+120	La firma: "Computer design T.Otsuka"	The credit: "Computer design T.Otsuka"
+130	El copyright de PONY INC., 1984	The PONY INC. copyright, 1984
+140	Planificación (キカク), TOHO-TOWA	Planning (キカク), TOHO-TOWA
+150	Producción (セイサク), PONY INC.	Production (セイサク), PONY INC.
+160	"Cargando el código máquina" (マシンゴヲ ロードチュウデス)	"Loading the machine code" (マシンゴヲ ロードチュウデス)
+200	Deja libre la memoria de 0x8400 en adelante y carga el segundo fichero de la cinta, el juego	Frees the memory from 0x8400 up and loads the second file on the tape, the game
+210	Pantalla gráfica con sprites de 16 x 16 y sin ruido de teclas; arranca el juego en 0x9000	Graphics screen with 16 x 16 sprites and no key click; starts the game at 0x9000
